@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
@@ -74,28 +75,23 @@ export default function DownloadApp() {
               y que los documentos se piden en físico.
             */}
             <h1 className="mt-6 font-display text-3xl font-extrabold text-ink sm:text-[34px]">
-              Registro completado
+              {tx("Registro completado")}
             </h1>
 
             <p className="mx-auto mt-4 max-w-md text-base text-ink/70">
-              El equipo de seguridad y tu anfitrión revisarán la información.
-              Espera su confirmación: <strong>esto todavía no es una
-              autorización de ingreso.</strong>
+              {tx("El equipo de seguridad y tu anfitrión revisarán la información. Espera su confirmación:")}{" "}<strong>{tx("esto todavía no es una autorización de ingreso.")}</strong>
             </p>
             <p className="mx-auto mt-3 max-w-md text-sm text-ink/70">
-              Cuando se apruebe el ingreso de todo tu grupo, te llegará un correo
-              con la confirmación, el resumen de tu reserva y tu QR de ingreso
-              para agilizar tu registro al llegar.
+              {tx("Cuando se apruebe el ingreso de todo tu grupo, te llegará un correo con la confirmación, el resumen de tu reserva y tu QR de ingreso para agilizar tu registro al llegar.")}
             </p>
             <p className="mx-auto mt-3 max-w-md text-sm text-ink/70">
-              Recuerda que todos los documentos que registraste se te pedirán
-              en físico al llegar.
+              {tx("Recuerda que todos los documentos que registraste se te pedirán en físico al llegar.")}
             </p>
 
             <div className="mt-6 flex items-center justify-center gap-3 rounded-lg bg-gold/10 px-4 py-3">
               <CheckIcon className="h-4 w-4 text-ink" />
               <span className="text-sm font-semibold text-ink">
-                Preregistro enviado · pendiente de aprobación
+                {tx("Preregistro enviado · pendiente de aprobación")}
               </span>
             </div>
           </div>
@@ -105,23 +101,19 @@ export default function DownloadApp() {
             pantalla que puede impedirle entrar al edificio.
           */}
           <div className="mt-8 rounded-2xl border border-gold/40 bg-gold/10 px-5 py-5">
-            <p className="text-sm font-bold text-ink">Antes de venir, dos cosas</p>
+            <p className="text-sm font-bold text-ink">{tx("Antes de venir, dos cosas")}</p>
             <ul className="mt-3 space-y-3 text-sm text-ink">
               <li className="flex gap-3">
                 <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                 <span>
-                  <strong>Trae tus documentos físicos.</strong> El personal de
-                  seguridad los compara con lo que acabas de registrar, uno por
-                  uno, incluidos los de quienes vienen contigo.
+                  <strong>{tx("Trae tus documentos físicos.")}</strong>{" "}{tx("El personal de seguridad los compara con lo que acabas de registrar, uno por uno, incluidos los de quienes vienen contigo.")}
                 </span>
               </li>
               <li className="flex gap-3">
                 <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                 <span>
-                  <strong>Quien se presente tiene que ser quien se registró.</strong>{' '}
-                  Si el número del documento no coincide con el que pusiste, no
-                  se puede dejar pasar a esa persona. Si algo quedó mal escrito,
-                  dilo ahora a tu anfitrión.
+                  <strong>{tx("Quien se presente tiene que ser quien se registró.")}</strong>{' '}
+                  {tx("Si el número del documento no coincide con el que pusiste, no se puede dejar pasar a esa persona. Si algo quedó mal escrito, dilo ahora a tu anfitrión.")}
                 </span>
               </li>
             </ul>
@@ -134,7 +126,7 @@ export default function DownloadApp() {
               }`}
             >
               <p className="text-base font-bold text-ink">
-                {yaTieneCuenta ? 'Entra a Veciyo con tu cuenta' : '¿Quieres crear tu cuenta en Veciyo?'}
+                {yaTieneCuenta ? tx("Entra a Veciyo con tu cuenta") : tx("¿Quieres crear tu cuenta en Veciyo?")}
               </p>
               <ul className="mt-3 space-y-2.5">
                 {POR_QUE_CREARLA.map((texto) => (
@@ -146,7 +138,7 @@ export default function DownloadApp() {
               </ul>
               <div className="mt-5 flex flex-col gap-2 sm:flex-row">
                 <Button type="button" className="flex-1 py-3" onClick={crearCuenta}>
-                  {yaTieneCuenta ? 'Iniciar sesión' : 'Sí, crear mi cuenta'}
+                  {yaTieneCuenta ? tx("Iniciar sesión") : tx("Sí, crear mi cuenta")}
                 </Button>
                 <Button
                   type="button"
@@ -154,7 +146,7 @@ export default function DownloadApp() {
                   className="flex-1 py-3"
                   onClick={() => setNoPorAhora(true)}
                 >
-                  Ahora no
+                  {tx("Ahora no")}
                 </Button>
               </div>
             </div>
@@ -162,9 +154,7 @@ export default function DownloadApp() {
 
           {noPorAhora && (
             <p className="mt-6 rounded-2xl bg-surface-soft px-5 py-4 text-center text-sm text-ink/80">
-              Listo, tu preregistro queda hecho. Cuando se apruebe el ingreso
-              de tu grupo, te avisaremos a tu correo y te enviaremos el QR de
-              acceso.
+              {tx("Listo, tu preregistro queda hecho. Cuando se apruebe el ingreso de tu grupo, te avisaremos a tu correo y te enviaremos el QR de acceso.")}
             </p>
           )}
         </Card>

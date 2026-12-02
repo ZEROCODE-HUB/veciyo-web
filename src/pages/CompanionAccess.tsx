@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
@@ -262,7 +263,7 @@ export default function CompanionAccess() {
   */
   const faltan = esMenor
     ? ficha.nombre.trim() === ''
-      ? ['el nombre']
+      ? [tx("el nombre")]
       : []
     : limites && documentos
       ? loQueFaltaEnLaFicha(
@@ -275,7 +276,7 @@ export default function CompanionAccess() {
     : errorDeNacimientoImposible(ficha.fechaNacimiento, limites) ||
       (ficha.fechaNacimiento &&
       !esMayorDeEdadAlLlegar(ficha.fechaNacimiento, estancia.desde)
-        ? 'Este enlace es para un adulto. A un menor lo añade quien responde por él, desde su propio registro.'
+        ? tx("Este enlace es para un adulto. A un menor lo añade quien responde por él, desde su propio registro.")
         : '')
   const faltaElNacimiento = reglaDelCampo(obligatorios, 'fecha_nacimiento').etiqueta
   if (errorDeFecha !== '' && !faltan.includes(faltaElNacimiento)) {
@@ -367,7 +368,7 @@ export default function CompanionAccess() {
       if (!esMenor && hayReglas) await aceptarReglamento(token)
       setEstado('hecho')
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos guardar tus datos'))
+      setError(porQueFallo(e, tx("No pudimos guardar tus datos")))
       setGuardando(false)
     }
   }
@@ -379,7 +380,7 @@ export default function CompanionAccess() {
           <p className="text-center text-sm text-ink/60">
             {estado === 'listo' && (errorParametros || errorDocumentos)
               ? (errorParametros ?? errorDocumentos)
-              : 'Buscando tu registro...'}
+              : tx("Buscando tu registro...")}
           </p>
         </div>
       </MainLayout>
@@ -393,13 +394,13 @@ export default function CompanionAccess() {
           <Card className="px-6 py-10 text-center">
             <h1 className="text-2xl font-bold text-ink">
               {estado === 'cerrado'
-                ? 'Este registro ya se cerró'
-                : 'Este enlace no vale'}
+                ? tx("Este registro ya se cerró")
+                : tx("Este enlace no vale")}
             </h1>
             <p className="mt-4 text-sm text-ink/70">
               {estado === 'cerrado'
-                ? 'Quien hizo la reserva ya lo terminó. Si falta algo tuyo, díselo a esa persona.'
-                : 'Puede que haya vencido o que esté mal copiado. Pídele a quien reservó que te lo mande otra vez.'}
+                ? tx("Quien hizo la reserva ya lo terminó. Si falta algo tuyo, díselo a esa persona.")
+                : tx("Puede que haya vencido o que esté mal copiado. Pídele a quien reservó que te lo mande otra vez.")}
             </p>
           </Card>
         </div>
@@ -412,18 +413,13 @@ export default function CompanionAccess() {
       <MainLayout header="default" bg="soft">
         <div className="mx-auto max-w-[560px] px-4 py-16">
           <Card className="px-6 py-10 text-center">
-            <h1 className="text-2xl font-bold text-ink">Listo, {ficha.nombre}</h1>
+            <h1 className="text-2xl font-bold text-ink">{tx`Listo, ${ficha.nombre}`}</h1>
             {/* Textos de la responsable de producto (16/10/2026). */}
             <p className="mt-4 text-sm text-ink/70">
-              Tus datos quedaron registrados para la estadía en{' '}
-              {estancia.condominio}. El equipo de seguridad te espera para
-              completar tu registro presencial con tus documentos físicos.
+              {tx`Tus datos quedaron registrados para la estadía en ${estancia.condominio}. El equipo de seguridad te espera para completar tu registro presencial con tus documentos físicos.`}
             </p>
             <p className="mt-3 text-sm text-ink/70">
-              Cuando el proceso de registro de todo tu grupo esté completo,
-              recibirás confirmación de aprobación de ingreso a tu correo
-              electrónico con un QR para agilizar tu registro físico a tu
-              llegada.
+              {tx("Cuando el proceso de registro de todo tu grupo esté completo, recibirás confirmación de aprobación de ingreso a tu correo electrónico con un QR para agilizar tu registro físico a tu llegada.")}
             </p>
           </Card>
         </div>
@@ -435,14 +431,12 @@ export default function CompanionAccess() {
     <MainLayout header="default" bg="soft">
       <div className="mx-auto max-w-[640px] px-4 py-10 sm:px-6">
         <h1 className="text-center font-display text-3xl font-bold text-ink">
-          Tus datos para la estadía
+          {tx("Tus datos para la estadía")}
         </h1>
         <p className="mx-auto mt-3 max-w-md text-center text-base text-ink/60">
-          {estancia.titular
-            ? `${estancia.titular} te incluyó en su reserva`
-            : 'Te incluyeron en una reserva'}{' '}
-          en {estancia.condominio}, vivienda {estancia.unidad}. El personal
-          de seguridad necesita tus datos para dejarte entrar.
+          {tx`${estancia.titular
+            ? tx`${estancia.titular} te incluyó en su reserva`
+            : tx("Te incluyeron en una reserva")} en ${estancia.condominio}, vivienda ${estancia.unidad}. El personal de seguridad necesita tus datos para dejarte entrar.`}
         </p>
 
         {!esMenor && entrada === null && (
@@ -455,14 +449,14 @@ export default function CompanionAccess() {
         <Card className="mt-8 px-5 py-6 sm:px-8">
           <div className="space-y-3">
             <Input
-              label="Nombres"
+              label={tx("Nombres")}
               autoCapitalize="words"
               tone="soft"
               value={ficha.nombre}
               onChange={(e) => campo('nombre')(soloNombre(e.target.value))}
             />
             <Input
-              label="Apellidos"
+              label={tx("Apellidos")}
               autoCapitalize="words"
               tone="soft"
               value={ficha.apellidos}
@@ -476,9 +470,9 @@ export default function CompanionAccess() {
             {!esMenor && (
               <>
                 <Select
-                  label="Tipo de documento"
+                  label={tx("Tipo de documento")}
                   tone="soft"
-                  placeholder="Elige"
+                  placeholder={tx("Elige")}
                   options={documentos?.ofrecidos() ?? []}
                   value={ficha.tipoDocumento}
                   onChange={(e) =>
@@ -486,16 +480,16 @@ export default function CompanionAccess() {
                   }
                 />
                 <Input
-                  label="Número de documento"
+                  label={tx("Número de documento")}
                   tone="soft"
-                  placeholder="Tal como aparece en el documento"
+                  placeholder={tx("Tal como aparece en el documento")}
                   value={ficha.documento}
                   error={errorDeDocumento(regla, ficha.documento)}
                   onChange={(e) => campo('documento')(e.target.value)}
                 />
                 {pideFechaExpedicion(regla) ? (
                   <Input
-                    label="Fecha de expedición del documento"
+                    label={tx("Fecha de expedición del documento")}
                     type="date"
                     tone="soft"
                     max={hoyEnIso()}
@@ -520,10 +514,10 @@ export default function CompanionAccess() {
                   tone="soft"
                   title={
                     tieneDosCaras(regla)
-                      ? 'Foto del frente del documento'
-                      : 'Foto del documento'
+                      ? tx("Foto del frente del documento")
+                      : tx("Foto del documento")
                   }
-                  hint={fotos.frente ? 'Ya está guardada. Puedes cambiarla.' : undefined}
+                  hint={fotos.frente ? tx("Ya está guardada. Puedes cambiarla.") : undefined}
                   onFileSelected={setFrente}
                 />
                 {tieneDosCaras(regla) && (
@@ -531,8 +525,8 @@ export default function CompanionAccess() {
                     revisar
                     conCamara
                     tone="soft"
-                    title="Foto del reverso del documento"
-                    hint={fotos.reverso ? 'Ya está guardada. Puedes cambiarla.' : undefined}
+                    title={tx("Foto del reverso del documento")}
+                    hint={fotos.reverso ? tx("Ya está guardada. Puedes cambiarla.") : undefined}
                     onFileSelected={setReverso}
                   />
                 )}
@@ -542,15 +536,15 @@ export default function CompanionAccess() {
             {!esMenor && (
               <>
                 <Input
-                  label="Dirección de residencia"
+                  label={tx("Dirección de residencia")}
                   tone="soft"
                   value={ficha.direccion}
                   onChange={(e) => campo('direccion')(e.target.value)}
                 />
                 <Select
-                  label="Motivo de alojamiento"
+                  label={tx("Motivo de alojamiento")}
                   tone="soft"
-                  placeholder="Elige un motivo"
+                  placeholder={tx("Elige un motivo")}
                   options={motivos.opciones}
                   value={ficha.motivo}
                   onChange={(e) => campo('motivo')(e.target.value)}
@@ -559,15 +553,15 @@ export default function CompanionAccess() {
             )}
 
             <Input
-              label="Correo electrónico"
+              label={tx("Correo electrónico")}
               type="email"
               tone="soft"
-              placeholder="correo@ejemplo.com"
+              placeholder={tx("correo@ejemplo.com")}
               value={ficha.correo}
               onChange={(e) => campo('correo')(e.target.value)}
             />
             <CampoTelefono
-              label="Número de teléfono"
+              label={tx("Número de teléfono")}
               tone="soft"
               codigoPais={ficha.codigoPais}
               onCodigoPaisChange={campo('codigoPais')}
@@ -576,7 +570,7 @@ export default function CompanionAccess() {
             />
             {/* Nadie nace mañana: el calendario no ofrece el futuro. */}
             <Input
-              label="Fecha de nacimiento"
+              label={tx("Fecha de nacimiento")}
               type="date"
               tone="soft"
               max={hoyEnIso()}
@@ -586,24 +580,24 @@ export default function CompanionAccess() {
             />
             {!esMenor && (
               <CampoPais
-                label="Nacionalidad"
+                label={tx("Nacionalidad")}
                 tone="soft"
-                placeholder="Elige"
+                placeholder={tx("Elige")}
                 value={ficha.nacionalidad}
                 onChange={campo('nacionalidad')}
               />
             )}
             <Input
-              label="Ciudad donde vives"
+              label={tx("Ciudad donde vives")}
               tone="soft"
-              placeholder="Medellín"
+              placeholder={tx("Medellín")}
               value={ficha.ciudadResidencia}
               onChange={(e) => campo('ciudadResidencia')(e.target.value)}
             />
             <Input
-              label="Ciudad desde la que viajas"
+              label={tx("Ciudad desde la que viajas")}
               tone="soft"
-              placeholder="Lima"
+              placeholder={tx("Lima")}
               value={ficha.ciudadProcedencia}
               onChange={(e) => campo('ciudadProcedencia')(e.target.value)}
             />
@@ -612,7 +606,7 @@ export default function CompanionAccess() {
           {!esMenor && (
             <div className="mt-8">
               <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink/50">
-                Lo que aceptas
+                {tx("Lo que aceptas")}
               </p>
               <Accordion
                 sections={legales.map((doc) => ({
@@ -625,7 +619,7 @@ export default function CompanionAccess() {
               />
               <div className="mt-4">
                 <Checkbox
-                  label="Acepto los términos y condiciones"
+                  label={tx("Acepto los términos y condiciones")}
                   checked={aceptados}
                   onChange={(e) => setAceptados(e.target.checked)}
                 />
@@ -635,8 +629,7 @@ export default function CompanionAccess() {
                 exista: nadie más puede marcar esta casilla por ti.
               */}
               <p className="mt-2 text-xs text-ink/50">
-                Esta aceptación es tuya. Quien hizo la reserva no puede hacerla
-                por ti.
+                {tx("Esta aceptación es tuya. Quien hizo la reserva no puede hacerla por ti.")}
               </p>
             </div>
           )}
@@ -669,7 +662,7 @@ export default function CompanionAccess() {
               role="status"
               className="mt-4 rounded-xl bg-gold/10 px-4 py-3 text-center text-sm text-ink"
             >
-              Para continuar falta: {faltan.join(', ')}.
+              {tx`Para continuar falta: ${faltan.join(', ')}.`}
             </p>
           )}
 
@@ -679,7 +672,7 @@ export default function CompanionAccess() {
             onClick={() => void enviar()}
             disabled={!completo || guardando}
           >
-            {guardando ? 'Guardando...' : 'Confirmar mis datos'}
+            {guardando ? tx("Guardando...") : tx("Confirmar mis datos")}
           </Button>
         </Card>
         )}

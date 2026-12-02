@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
@@ -6,10 +7,10 @@ import { HamburgerIcon, CloseIcon } from './icons'
 type HeaderVariant = 'default' | 'app'
 
 const APP_MENU = [
-  { label: 'Historial de ofertas', to: '/visit-details' },
-  { label: 'Administradores', to: '/admin-registration' },
-  { label: 'Cambiar contraseña', to: '/password-reset' },
-  { label: 'Cerrar Sesión', to: '/login' },
+  { label: tx("Historial de ofertas"), to: '/visit-details' },
+  { label: tx("Administradores"), to: '/admin-registration' },
+  { label: tx("Cambiar contraseña"), to: '/password-reset' },
+  { label: tx("Cerrar Sesión"), to: '/login' },
 ]
 
 export default function Header({ variant = 'default' }: { variant?: HeaderVariant }) {
@@ -19,12 +20,12 @@ export default function Header({ variant = 'default' }: { variant?: HeaderVarian
     return (
       <header className="relative z-30 bg-brand">
         <div className="mx-auto flex h-[68px] max-w-content items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/visit-details" aria-label="VeciYo">
+          <Link to="/visit-details" aria-label={tx("VeciYo")}>
             <Logo variant="white" />
           </Link>
           <button
             type="button"
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={menuOpen ? tx("Cerrar menú") : tx("Abrir menú")}
             onClick={() => setMenuOpen((v) => !v)}
             className="rounded-md p-1.5 text-ink"
           >

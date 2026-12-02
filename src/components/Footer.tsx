@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SocialIcons from './SocialIcons'
@@ -32,12 +33,12 @@ export default function Footer() {
           */}
           <li>
             <Link to="/terminos" className="hover:opacity-80">
-              Términos de servicio
+              {tx("Términos de servicio")}
             </Link>
           </li>
           <li>
             <Link to="/privacidad" className="hover:opacity-80">
-              Privacidad
+              {tx("Privacidad")}
             </Link>
           </li>
           {/*
@@ -53,7 +54,7 @@ export default function Footer() {
                 rel="noreferrer"
                 className="hover:opacity-80"
               >
-                Soporte
+                {tx("Soporte")}
               </a>
             </li>
           )}
@@ -84,7 +85,7 @@ export default function Footer() {
 
         <p className="mt-6 text-center text-[11px] text-ink/80">
           {/* El año, del reloj: escrito a fuego decía 2025 en 2026. */}
-          © {new Date().getFullYear()} Veciyo. Todos los derechos reservados.
+          © {new Date().getFullYear()}{" "}{tx("Veciyo. Todos los derechos reservados.")}
         </p>
       </div>
     </footer>

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useState } from 'react'
 import Input from './Input'
 import Checkbox from './Checkbox'
@@ -30,7 +31,7 @@ export default function CampoHora({ label, valor, onChange }: Props) {
         onChange={(e) => onChange(e.target.value)}
       />
       <Checkbox
-        label="Aún no sé"
+        label={tx("Aún no sé")}
         checked={noSe}
         onChange={(e) => {
           setNoSe(e.target.checked)

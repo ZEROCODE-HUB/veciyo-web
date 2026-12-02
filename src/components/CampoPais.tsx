@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import TextoDeEtiqueta from './TextoDeEtiqueta'
 import { ChevronDownIcon } from './icons'
@@ -112,11 +113,11 @@ export default function CampoPais({
                 elegir(resultados[0].codigo)
               }
             }}
-            placeholder={conPrefijo ? 'Busca tu país o tu prefijo' : 'Busca tu país'}
-            aria-label="Buscar un país"
+            placeholder={conPrefijo ? tx("Busca tu país o tu prefijo") : tx("Busca tu país")}
+            aria-label={tx("Buscar un país")}
             className="mb-2 w-full rounded-xl border border-line px-3 py-2.5 text-base text-ink outline-none placeholder:text-ink/40 focus:border-brand"
           />
-          <ul role="listbox" aria-label="Países" className="max-h-72 overflow-y-auto">
+          <ul role="listbox" aria-label={tx("Países")} className="max-h-72 overflow-y-auto">
             {resultados.map((p) => {
               const esElegido = p.codigo === elegido?.codigo
               return (
@@ -135,7 +136,7 @@ export default function CampoPais({
               )
             })}
             {resultados.length === 0 && (
-              <li className="px-3 py-4 text-center text-sm text-ink/50">Ningún país con ese nombre.</li>
+              <li className="px-3 py-4 text-center text-sm text-ink/50">{tx("Ningún país con ese nombre.")}</li>
             )}
           </ul>
         </div>

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import { porQueFallo } from './motivo'
 import { documentosDelEnlace, type Documentos } from './documentos'
@@ -25,7 +26,7 @@ export function useDocumentos(
         if (vigente) setDocumentos(d)
       })
       .catch((e: unknown) => {
-        if (vigente) setError(porQueFallo(e, 'No se pudieron cargar los documentos'))
+        if (vigente) setError(porQueFallo(e, tx("No se pudieron cargar los documentos")))
       })
     return () => {
       vigente = false

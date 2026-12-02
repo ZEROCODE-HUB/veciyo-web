@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useMemo, useState } from 'react'
 import SelectorDeMoneda from '../components/SelectorDeMoneda'
 import { useLocation, useNavigate, Navigate } from 'react-router-dom'
@@ -305,7 +306,7 @@ export default function ConfirmData() {
       <MainLayout header="default" bg="soft">
         <div className="mx-auto max-w-[640px] px-4 py-10">
           <p className="text-center text-sm text-ink/60">
-            {errorParametros ?? errorDocumentos ?? 'Recuperando tus datos...'}
+            {errorParametros ?? errorDocumentos ?? tx("Recuperando tus datos...")}
           </p>
         </div>
       </MainLayout>
@@ -348,9 +349,9 @@ export default function ConfirmData() {
     : errorDeNacimientoImposible(fechaNacimiento, limites)
       ? errorDeNacimientoImposible(fechaNacimiento, limites)
       : naceDespuesDeLlegar(fechaNacimiento, llegada)
-        ? 'Esa fecha es posterior al día de llegada. Revisala.'
+        ? tx("Esa fecha es posterior al día de llegada. Revisala.")
         : mayorDeEdad === false
-          ? 'Quien reserva tiene que ser mayor de edad. Si la fecha está mal corregila; si no, la reserva la tiene que cerrar un adulto.'
+          ? tx("Quien reserva tiene que ser mayor de edad. Si la fecha está mal corregila; si no, la reserva la tiene que cerrar un adulto.")
           : ''
 
   /*
@@ -442,7 +443,7 @@ export default function ConfirmData() {
       navigate('/companions', { state: { nombre: `${nombre} ${apellidos}` } })
     } catch (e) {
       setError(
-        porQueFallo(e, 'No pudimos guardar tus datos'),
+        porQueFallo(e, tx("No pudimos guardar tus datos")),
       )
       setGuardando(false)
     }
@@ -452,21 +453,18 @@ export default function ConfirmData() {
     <MainLayout header="default" bg="soft">
       <div className="mx-auto max-w-[640px] px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
-          <span className="text-sm font-bold text-brand">Paso 2 de 3</span>
+          <span className="text-sm font-bold text-brand">{tx("Paso 2 de 3")}</span>
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-brand/20">
             <div className="h-full w-2/3 rounded-full bg-brand" />
           </div>
         </div>
 
         <h1 className="mt-6 text-center font-display text-3xl font-bold text-ink sm:text-[34px]">
-          Confirma tus datos
+          {tx("Confirma tus datos")}
         </h1>
 
         <p className="mx-auto mt-3 max-w-md text-center text-base text-ink/60">
-          Verifica que tus datos sean correctos y escríbelos tal como figuran
-          en tu {etiquetaDoc.toLowerCase()}. Al llegar, el personal de
-          seguridad los compara con tu documento físico, y tienen que
-          coincidir.
+          {tx`Verifica que tus datos sean correctos y escríbelos tal como figuran en tu ${etiquetaDoc.toLowerCase()}. Al llegar, el personal de seguridad los compara con tu documento físico, y tienen que coincidir.`}
         </p>
 
         <UsarMisDatos onDatos={usarMisDatos} />
@@ -480,28 +478,28 @@ export default function ConfirmData() {
           */}
           <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2">
             <Recuadro
-              etiqueta={`Nombre${marca('nombre')}`}
+              etiqueta={tx`Nombre${marca('nombre')}`}
               autoCapitalize="words"
-              placeholder="Como figura en el documento"
+              placeholder={tx("Como figura en el documento")}
               value={nombre}
               onChange={(e) => setNombre(soloNombre(e.target.value))}
             />
             <Recuadro
-              etiqueta={`Apellido${marca('apellidos')}`}
+              etiqueta={tx`Apellido${marca('apellidos')}`}
               autoCapitalize="words"
-              placeholder="Como figuran en el documento"
+              placeholder={tx("Como figuran en el documento")}
               value={apellidos}
               onChange={(e) => setApellidos(soloNombre(e.target.value))}
             />
-            <Recuadro etiqueta={`Tipo de identificación${marca('tipo_documento')}`} value={etiquetaDoc} />
+            <Recuadro etiqueta={tx`Tipo de identificación${marca('tipo_documento')}`} value={etiquetaDoc} />
             <Recuadro
-              etiqueta={`Número de identificación${marca('documento')}`}
-              placeholder="Tal como aparece en el documento"
+              etiqueta={tx`Número de identificación${marca('documento')}`}
+              placeholder={tx("Tal como aparece en el documento")}
               value={documento}
               error={
                 errorDeDocumento(regla, documento) ||
                 (numeroDistintoDelCodigo
-                  ? `Tu documento dice ${leido?.numero}. Revisa el número.`
+                  ? tx`Tu documento dice ${leido?.numero}. Revisa el número.`
                   : '')
               }
               onChange={(e) => setDocumento(e.target.value)}
@@ -509,13 +507,12 @@ export default function ConfirmData() {
           </div>
           {rellenadoDelCodigo ? (
             <p className="rounded-xl bg-brand/5 px-4 py-3 text-sm leading-relaxed text-ink">
-              Escribimos los datos que leímos de tu documento. Revísalos y pon las tildes que
-              falten: el documento no las trae.
+              {tx("Escribimos los datos que leímos de tu documento. Revísalos y pon las tildes que falten: el documento no las trae.")}
             </p>
           ) : null}
           {pideFechaExpedicion(regla) ? (
             <Input
-              label={`Fecha de expedición del documento${marca('fecha_expedicion')}`}
+              label={tx`Fecha de expedición del documento${marca('fecha_expedicion')}`}
               type="date"
               tone="soft"
               max={hoyEnIso()}
@@ -529,10 +526,10 @@ export default function ConfirmData() {
             />
           ) : null}
           <Input
-            label={`Correo electrónico${marca('correo')}`}
+            label={tx`Correo electrónico${marca('correo')}`}
             type="email"
             tone="soft"
-            placeholder="correo@ejemplo.com"
+            placeholder={tx("correo@ejemplo.com")}
             value={correo}
             error={errorDeCorreo(correo)}
             onChange={(e) => setCorreo(e.target.value)}
@@ -551,16 +548,13 @@ export default function ConfirmData() {
             `REVISAR-A-OJO.md` (63). Mientras tanto, el texto dice la verdad.
           */}
           <p className="px-1 text-xs text-ink/60">
-            Este correo será tu usuario para entrar a la app de Veciyo, donde
-            verás la información del edificio y de tu alojamiento: el wifi, la
-            clave de la puerta y las instrucciones de tu anfitrión. También es
-            donde te llega la confirmación de tu ingreso.
+            {tx("Este correo será tu usuario para entrar a la app de Veciyo, donde verás la información del edificio y de tu alojamiento: el wifi, la clave de la puerta y las instrucciones de tu anfitrión. También es donde te llega la confirmación de tu ingreso.")}
           </p>
         </div>
 
         <div className="mt-6 border-t border-line pt-5">
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink/50">
-            Datos adicionales
+            {tx("Datos adicionales")}
           </p>
           <div className="space-y-3">
             {/*
@@ -569,13 +563,13 @@ export default function ConfirmData() {
               y nadie sabia de donde era: ni para llamarle, ni para WhatsApp.
             */}
             <CampoTelefono
-              label="Número de teléfono"
+              label={tx("Número de teléfono")}
               tone="soft"
               codigoPais={codigoPais}
               onCodigoPaisChange={setCodigoPais}
               telefono={telefono}
               onTelefonoChange={setTelefono}
-              placeholder="Escribe tu número de teléfono"
+              placeholder={tx("Escribe tu número de teléfono")}
             />
             {errorDeTelefono(telefono, limites) ? (
               <p className="-mt-2 text-xs font-semibold text-danger">
@@ -583,28 +577,28 @@ export default function ConfirmData() {
               </p>
             ) : null}
             <Input
-              label="Dirección de residencia"
+              label={tx("Dirección de residencia")}
               tone="soft"
-              placeholder="Tu domicilio habitual, no el del alojamiento"
+              placeholder={tx("Tu domicilio habitual, no el del alojamiento")}
               value={direccion}
               onChange={(e) => setDireccion(e.target.value)}
             />
             <Input
-              label={`Ciudad donde vives${marca('ciudad_residencia')}`}
+              label={tx`Ciudad donde vives${marca('ciudad_residencia')}`}
               tone="soft"
-              placeholder="Medellín"
+              placeholder={tx("Medellín")}
               value={ciudadResidencia}
               onChange={(e) => setCiudadResidencia(e.target.value)}
             />
             <Input
-              label={`Ciudad desde la que viajas${marca('ciudad_procedencia')}`}
+              label={tx`Ciudad desde la que viajas${marca('ciudad_procedencia')}`}
               tone="soft"
-              placeholder="Lima"
+              placeholder={tx("Lima")}
               value={ciudadProcedencia}
               onChange={(e) => setCiudadProcedencia(e.target.value)}
             />
             <Input
-              label={`Lo que pagaste por la estancia${marca('costo')}`}
+              label={tx`Lo que pagaste por la estancia${marca('costo')}`}
               type="text"
               inputMode="numeric"
               tone="soft"
@@ -613,17 +607,17 @@ export default function ConfirmData() {
               error={errorDeCosto(costo)}
               onChange={(e) => setCosto(e.target.value)}
             />
-            <SelectorDeMoneda label="Moneda de lo que pagaste" value={moneda} onChange={setMoneda} />
+            <SelectorDeMoneda label={tx("Moneda de lo que pagaste")} value={moneda} onChange={setMoneda} />
             <CampoPais
-              label={`Nacionalidad${marca('nacionalidad')}`}
+              label={tx`Nacionalidad${marca('nacionalidad')}`}
               tone="soft"
-              placeholder="Elige"
+              placeholder={tx("Elige")}
               value={nacionalidad}
               onChange={setNacionalidad}
             />
             {/* Nadie nace mañana: el calendario no ofrece el futuro. */}
             <Input
-              label={`Fecha de nacimiento${marca('fecha_nacimiento')}`}
+              label={tx`Fecha de nacimiento${marca('fecha_nacimiento')}`}
               type="date"
               tone="soft"
               max={hoyEnIso()}
@@ -632,9 +626,9 @@ export default function ConfirmData() {
               onChange={(e) => setFechaNacimiento(e.target.value)}
             />
             <Select
-              label="Motivo de alojamiento"
+              label={tx("Motivo de alojamiento")}
               tone="soft"
-              placeholder="Elige un motivo"
+              placeholder={tx("Elige un motivo")}
               options={motivos.opciones}
               value={motivo}
               onChange={(e) => setMotivo(e.target.value as Motivo | '')}
@@ -644,20 +638,19 @@ export default function ConfirmData() {
 
         <div className="mt-6 border-t border-line pt-5">
           <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink/50">
-            Llegada y salida
+            {tx("Llegada y salida")}
           </p>
           <p className="mb-3 text-sm text-ink/70">
-            Una hora aproximada, para que el personal de seguridad sepa cuándo
-            esperarte. Si todavía no la sabes, marca «Aún no sé».
+            {tx("Una hora aproximada, para que el personal de seguridad sepa cuándo esperarte. Si todavía no la sabes, marca «Aún no sé».")}
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <CampoHora
-              label="Hora de llegada"
+              label={tx("Hora de llegada")}
               valor={horaLlegada}
               onChange={setHoraLlegada}
             />
             <CampoHora
-              label="Hora de salida"
+              label={tx("Hora de salida")}
               valor={horaSalida}
               onChange={setHoraSalida}
             />
@@ -666,7 +659,7 @@ export default function ConfirmData() {
 
         <div className="mt-6 border-t border-line pt-5">
           <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink/50">
-            Términos y condiciones
+            {tx("Términos y condiciones")}
           </p>
           {legales.length > 0 ? (
             <Accordion
@@ -682,13 +675,12 @@ export default function ConfirmData() {
               términos que no se han podido cargar no vale nada.
             */
             <p className="text-sm leading-relaxed text-ink/70">
-              No pudimos cargar los términos y condiciones. Inténtalo de nuevo
-              en un momento; si sigue igual, avisa a tu anfitrión.
+              {tx("No pudimos cargar los términos y condiciones. Inténtalo de nuevo en un momento; si sigue igual, avisa a tu anfitrión.")}
             </p>
           )}
           <div className="mt-6 flex items-start gap-3">
             <Checkbox
-              label="Acepto los términos y condiciones"
+              label={tx("Acepto los términos y condiciones")}
               checked={aceptados}
               onChange={(e) => setAceptados(e.target.checked)}
             />
@@ -713,7 +705,7 @@ export default function ConfirmData() {
             role="status"
             className="mt-6 rounded-xl bg-gold/10 px-4 py-3 text-center text-sm text-ink"
           >
-            Para continuar falta: {faltan.join(', ')}.
+            {tx`Para continuar falta: ${faltan.join(', ')}.`}
           </p>
         )}
 
@@ -724,7 +716,7 @@ export default function ConfirmData() {
             disabled={!completo || guardando}
             onClick={confirmar}
           >
-            {guardando ? 'Guardando…' : 'Confirmar y continuar'}
+            {guardando ? tx("Guardando…") : tx("Confirmar y continuar")}
           </Button>
         </div>
       </div>

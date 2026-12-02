@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import Input from './Input'
 import Select from './Select'
@@ -89,7 +90,7 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
     let vigente = true
     refrescar()
       .catch(() => {
-        if (vigente) setError('No pudimos cargar esta parte')
+        if (vigente) setError(tx("No pudimos cargar esta parte"))
       })
       .finally(() => {
         if (vigente) setCargando(false)
@@ -123,7 +124,7 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
     esMayorDeEdadAlLlegar(fechaNacimiento, llegada) === true
 
   const errorDeFecha = esAdulto
-    ? 'Con esa fecha es mayor de edad. Un adulto se añade aparte y llena sus propios datos.'
+    ? tx("Con esa fecha es mayor de edad. Un adulto se añade aparte y llena sus propios datos.")
     : ''
 
   const puedeGuardar =
@@ -156,7 +157,7 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
       setAbierto(false)
       setError(avisoDeLoQueNoSubio(fallos))
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos añadirlo'))
+      setError(porQueFallo(e, tx("No pudimos añadirlo")))
     } finally {
       setGuardando(false)
     }
@@ -168,7 +169,7 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
       await quitarMenorAcompanante(token, id)
       await refrescar()
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos quitarlo'))
+      setError(porQueFallo(e, tx("No pudimos quitarlo")))
     }
   }
 
@@ -187,7 +188,7 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
       }
       await refrescar()
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos guardar el archivo'))
+      setError(porQueFallo(e, tx("No pudimos guardar el archivo")))
     } finally {
       setSubiendo(null)
     }
@@ -198,11 +199,10 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
   return (
     <div className="mt-6 border-t border-line pt-5">
       <p className="text-xs font-semibold uppercase tracking-wider text-ink/50">
-        Menores que vienen contigo
+        {tx("Menores que vienen contigo")}
       </p>
       <p className="mt-1 text-xs text-ink/60">
-        Solo si traes alguno. Un menor no llena su propia ficha ni acepta
-        términos: lo hace el adulto que responde por él.
+        {tx("Solo si traes alguno. Un menor no llena su propia ficha ni acepta términos: lo hace el adulto que responde por él.")}
       </p>
 
       {lista.length > 0 && (
@@ -221,12 +221,12 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
                     }`}
                   >
                     {menor.tiene_documento
-                      ? 'Subiste la foto de su documento'
-                      : 'Falta la foto de su documento'}
+                      ? tx("Subiste la foto de su documento")
+                      : tx("Falta la foto de su documento")}
                   </p>
                   {!menor.tiene_documento && (
                     <label className="mt-1 block text-xs font-semibold text-brand underline">
-                      {subiendo === menor.id ? 'Subiendo…' : 'Subir su documento'}
+                      {subiendo === menor.id ? tx("Subiendo…") : tx("Subir su documento")}
                       <input
                         type="file"
                         className="hidden"
@@ -255,14 +255,14 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
                         }`}
                       >
                         {menor.tiene_autorizacion
-                          ? 'Carta de potestad / tutela subida'
-                          : 'Falta su carta de potestad / tutela'}
+                          ? tx("Carta de potestad / tutela subida")
+                          : tx("Falta su carta de potestad / tutela")}
                       </p>
                       {!menor.tiene_autorizacion && (
                         <label className="mt-1 block text-xs font-semibold text-brand underline">
                           {subiendo === menor.id
-                            ? 'Subiendo…'
-                            : 'Subir la carta de potestad / tutela'}
+                            ? tx("Subiendo…")
+                            : tx("Subir la carta de potestad / tutela")}
                           <input
                             type="file"
                             className="hidden"
@@ -282,10 +282,10 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
                 <button
                   type="button"
                   onClick={() => void quitar(menor.id)}
-                  aria-label={`Quitar a ${menor.nombre}`}
+                  aria-label={tx`Quitar a ${menor.nombre}`}
                   className="shrink-0 text-xs font-semibold text-danger underline"
                 >
-                  Quitar
+                  {tx("Quitar")}
                 </button>
               </div>
             </div>
@@ -296,15 +296,15 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
       {abierto ? (
         <div className="mt-4 space-y-3 rounded-2xl border border-line bg-surface-soft p-4">
           <Input
-            label="Nombres"
+            label={tx("Nombres")}
             autoCapitalize="words"
             tone="soft"
-            placeholder="Como figuran en su documento"
+            placeholder={tx("Como figuran en su documento")}
             value={nombre}
             onChange={(e) => setNombre(soloNombre(e.target.value))}
           />
           <Input
-            label="Apellidos"
+            label={tx("Apellidos")}
             autoCapitalize="words"
             tone="soft"
             value={apellidos}
@@ -312,7 +312,7 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
           />
           {/* Nadie nace mañana: el calendario no ofrece el futuro. */}
           <Input
-            label="Fecha de nacimiento"
+            label={tx("Fecha de nacimiento")}
             type="date"
             tone="soft"
             max={hoyEnIso()}
@@ -326,17 +326,17 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
             tarjeta de identidad de siete a diecisiete.
           */}
           <Select
-            label="Tipo de documento"
+            label={tx("Tipo de documento")}
             tone="soft"
-            placeholder="Elige"
+            placeholder={tx("Elige")}
             options={documentos?.ofrecidos('menores') ?? []}
             value={tipoDoc}
             onChange={(e) => setTipoDoc(e.target.value as TipoDocumento | '')}
           />
           <Input
-            label="Número de documento"
+            label={tx("Número de documento")}
             tone="soft"
-            placeholder="Tal como aparece en el documento"
+            placeholder={tx("Tal como aparece en el documento")}
             value={documento}
             error={errorDeDocumento(documentos?.regla(tipoDoc), documento)}
             onChange={(e) => setDocumento(e.target.value)}
@@ -344,22 +344,22 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
           {/* El bloque del menor de la maqueta, con su texto de protección. */}
           <BloqueTutela>
           <Select
-            label="Adulto responsable por el menor"
+            label={tx("Adulto responsable por el menor")}
             tone="soft"
-            placeholder="Elige a un adulto de esta reserva"
+            placeholder={tx("Elige a un adulto de esta reserva")}
             options={adultos.map((a) => ({
               value: a.id,
               label:
                 `${a.nombre} ${a.apellidos ?? ''}`.trim() +
-                (a.soy_yo ? ' (tú)' : a.es_titular ? ' (hizo la reserva)' : ''),
+                (a.soy_yo ? ` ${tx("(tú)")}` : a.es_titular ? ` ${tx("(hizo la reserva)")}` : ''),
             }))}
             value={responsableId}
             onChange={(e) => setResponsableId(e.target.value)}
           />
           <Select
-            label="Parentesco"
+            label={tx("Parentesco")}
             tone="soft"
-            placeholder="Elige"
+            placeholder={tx("Elige")}
             options={parentescos.opciones}
             value={parentesco}
             onChange={(e) => setParentesco(e.target.value as Parentesco | '')}
@@ -373,16 +373,16 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
             revisar
             conCamara
             compact
-            title="Foto de su documento (opcional)"
-            hint="El frente, donde se ve la foto"
+            title={tx("Foto de su documento (opcional)")}
+            hint={tx("El frente, donde se ve la foto")}
             accept={aceptaDocumento}
             onFileSelected={setFotoDocumento}
           />
           {necesitaPermiso(parentesco || null) && (
             <FileUploader
               tone="soft"
-              title="Carta de potestad / tutela notarial"
-              hint="Hace falta al no ser su padre ni su madre. Foto o PDF."
+              title={tx("Carta de potestad / tutela notarial")}
+              hint={tx("Hace falta al no ser su padre ni su madre. Foto o PDF.")}
               accept={aceptaAutorizacion}
               onFileSelected={setAutorizacion}
             />
@@ -396,7 +396,7 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
               disabled={!puedeGuardar || guardando}
               onClick={() => void anadir()}
             >
-              {guardando ? 'Guardando…' : 'Añadirlo'}
+              {guardando ? tx("Guardando…") : tx("Añadirlo")}
             </Button>
             <Button
               type="button"
@@ -407,7 +407,7 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
                 setAbierto(false)
               }}
             >
-              Cancelar
+              {tx("Cancelar")}
             </Button>
           </div>
         </div>
@@ -417,7 +417,7 @@ export default function MenoresQueTraigo({ token, llegada }: Props) {
           onClick={() => setAbierto(true)}
           className="mt-4 text-sm font-semibold text-brand underline"
         >
-          + Añadir un menor
+          {tx("+ Añadir un menor")}
         </button>
       )}
 

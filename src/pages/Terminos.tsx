@@ -9,129 +9,102 @@
  * **No la ha revisado un abogado.** Es un punto de partida honesto; conviene
  * que la vea uno antes de la marcha blanca.
  */
+import { tx } from "@/lib/idioma";
 import MainLayout from '../layouts/MainLayout'
 import CorreoDeLaBase from '../components/CorreoDeLaBase'
 
-const ACTUALIZADA = '6 de octubre de 2026'
+const ACTUALIZADA = tx("6 de octubre de 2026")
 
 export default function Terminos() {
   return (
     <MainLayout>
       <article className="mx-auto max-w-2xl px-4 py-8 text-sm leading-6 text-ink">
         <h1 className="mb-1 text-2xl font-bold text-ink">
-          Términos de servicio
+          {tx("Términos de servicio")}
         </h1>
         <p className="mb-6 text-xs text-ink/60">
-          Última actualización: {ACTUALIZADA}
+          {tx`Última actualización: ${ACTUALIZADA}`}
         </p>
 
-        <Seccion titulo="1. Qué es VeciYo">
+        <Seccion titulo={tx("1. Qué es VeciYo")}>
           <p>
-            VeciYo es una aplicación para administrar edificios y conjuntos
-            residenciales —visitas, correspondencia, zonas comunes, pagos,
-            seguridad— y para gestionar la llegada de huéspedes a viviendas de
-            renta corta.
+            {tx("VeciYo es una aplicación para administrar edificios y conjuntos residenciales —visitas, correspondencia, zonas comunes, pagos, seguridad— y para gestionar la llegada de huéspedes a viviendas de renta corta.")}
           </p>
         </Seccion>
 
-        <Seccion titulo="2. Quién puede usarlo">
+        <Seccion titulo={tx("2. Quién puede usarlo")}>
           <p>
-            Para tener cuenta hay que ser mayor de edad.{' '}
-            <strong>Tener cuenta no da acceso a ningún edificio</strong>: para
-            entrar a una vivienda, alguien de esa vivienda o su administración
-            tiene que invitarlo. Un menor puede figurar como residente, dado de
-            alta por el adulto responsable, y no tiene acceso a la aplicación.
+            {tx("Para tener cuenta hay que ser mayor de edad.")}{' '}
+            <strong>{tx("Tener cuenta no da acceso a ningún edificio")}</strong>{tx(": para entrar a una vivienda, alguien de esa vivienda o su administración tiene que invitarlo. Un menor puede figurar como residente, dado de alta por el adulto responsable, y no tiene acceso a la aplicación.")}
           </p>
         </Seccion>
 
-        <Seccion titulo="3. Su cuenta">
+        <Seccion titulo={tx("3. Su cuenta")}>
           <p>
-            Usted responde de lo que se haga desde su cuenta, así que cuide su
-            clave y avísenos si cree que alguien más entró. Los datos que
-            registre deben ser verdaderos: de ellos dependen que la portería
-            deje pasar a alguien y los reportes que el alojamiento debe
-            presentar a las autoridades.
+            {tx("Usted responde de lo que se haga desde su cuenta, así que cuide su clave y avísenos si cree que alguien más entró. Los datos que registre deben ser verdaderos: de ellos dependen que la portería deje pasar a alguien y los reportes que el alojamiento debe presentar a las autoridades.")}
           </p>
         </Seccion>
 
-        <Seccion titulo="4. Lo que no se puede hacer">
+        <Seccion titulo={tx("4. Lo que no se puede hacer")}>
           <ul className="ml-5 list-disc space-y-1">
-            <li>Suplantar a otra persona o registrar documentos ajenos.</li>
+            <li>{tx("Suplantar a otra persona o registrar documentos ajenos.")}</li>
             <li>
-              Usar los datos de sus vecinos para algo distinto de convivir:
-              nada de publicidad, listas ni cesión a terceros.
+              {tx("Usar los datos de sus vecinos para algo distinto de convivir: nada de publicidad, listas ni cesión a terceros.")}
             </li>
             <li>
-              Usar el botón de emergencia sin una emergencia. Avisa a una
-              persona de guardia de verdad.
+              {tx("Usar el botón de emergencia sin una emergencia. Avisa a una persona de guardia de verdad.")}
             </li>
-            <li>Intentar ver información de viviendas que no son suyas.</li>
+            <li>{tx("Intentar ver información de viviendas que no son suyas.")}</li>
           </ul>
         </Seccion>
 
-        <Seccion titulo="5. Lo que decide su edificio, no nosotros">
+        <Seccion titulo={tx("5. Lo que decide su edificio, no nosotros")}>
           <p>
-            Buena parte de lo que usted puede hacer lo configura la
-            administración de su edificio: los horarios de las zonas comunes, si
-            se piden documentos en la puerta, si se permite la renta corta, qué
-            puede hacer la portería. VeciYo aplica esas reglas y no las fija.
+            {tx("Buena parte de lo que usted puede hacer lo configura la administración de su edificio: los horarios de las zonas comunes, si se piden documentos en la puerta, si se permite la renta corta, qué puede hacer la portería. VeciYo aplica esas reglas y no las fija.")}
           </p>
           <p>
-            Las cuotas, las multas y las normas de convivencia son del edificio.
-            Si no está de acuerdo con una, eso se resuelve con su
-            administración.
+            {tx("Las cuotas, las multas y las normas de convivencia son del edificio. Si no está de acuerdo con una, eso se resuelve con su administración.")}
           </p>
         </Seccion>
 
-        <Seccion titulo="6. Obligaciones legales del alojamiento">
+        <Seccion titulo={tx("6. Obligaciones legales del alojamiento")}>
           <p>
-            Si usted se hospeda en una vivienda de renta corta en Colombia, el
-            alojamiento está obligado a reportarlo al Ministerio de Comercio y,
-            si es extranjero, a Migración Colombia. VeciYo le ayuda al anfitrión
-            a cumplir con eso; la responsabilidad del reporte y de su exactitud
-            es del anfitrión.
+            {tx("Si usted se hospeda en una vivienda de renta corta en Colombia, el alojamiento está obligado a reportarlo al Ministerio de Comercio y, si es extranjero, a Migración Colombia. VeciYo le ayuda al anfitrión a cumplir con eso; la responsabilidad del reporte y de su exactitud es del anfitrión.")}
           </p>
         </Seccion>
 
-        <Seccion titulo="7. Disponibilidad">
+        <Seccion titulo={tx("7. Disponibilidad")}>
           <p>
-            Trabajamos para que el servicio esté siempre disponible, y aun así
-            puede haber cortes por mantenimiento o por fallos de terceros.{' '}
+            {tx("Trabajamos para que el servicio esté siempre disponible, y aun así puede haber cortes por mantenimiento o por fallos de terceros.")}{' '}
             <strong>
-              VeciYo no sustituye a los sistemas de seguridad físicos de su
-              edificio
+              {tx("VeciYo no sustituye a los sistemas de seguridad físicos de su edificio")}
             </strong>
-            : si hay una emergencia, llame a los números de emergencia.
+            {tx(": si hay una emergencia, llame a los números de emergencia.")}
           </p>
         </Seccion>
 
-        <Seccion titulo="8. Sus datos">
+        <Seccion titulo={tx("8. Sus datos")}>
           <p>
-            Cómo tratamos su información está en la{' '}
+            {tx("Cómo tratamos su información está en la")}{' '}
             <a className="underline" href="/privacidad">
-              política de privacidad
+              {tx("política de privacidad")}
             </a>
             .
           </p>
         </Seccion>
 
-        <Seccion titulo="9. Terminar">
+        <Seccion titulo={tx("9. Terminar")}>
           <p>
-            Puede dejar de usar VeciYo cuando quiera y pedir que se borre su
-            cuenta. Algunos registros se conservan aunque usted se vaya —las
-            entradas y salidas de portería y los reportes legales— porque son
-            constancia de un hecho y de un deber del alojamiento.
+            {tx("Puede dejar de usar VeciYo cuando quiera y pedir que se borre su cuenta. Algunos registros se conservan aunque usted se vaya —las entradas y salidas de portería y los reportes legales— porque son constancia de un hecho y de un deber del alojamiento.")}
           </p>
           <p>
-            Podemos suspender una cuenta que incumpla el punto 4, avisando del
-            motivo.
+            {tx("Podemos suspender una cuenta que incumpla el punto 4, avisando del motivo.")}
           </p>
         </Seccion>
 
-        <Seccion titulo="10. Cambios y contacto">
+        <Seccion titulo={tx("10. Cambios y contacto")}>
           <p>
-            Si cambiamos algo que le afecte, se lo diremos dentro de la
-            aplicación antes de que entre en vigor. Para cualquier duda:{' '}
+            {tx("Si cambiamos algo que le afecte, se lo diremos dentro de la aplicación antes de que entre en vigor. Para cualquier duda:")}{' '}
             <CorreoDeLaBase clave="correo_contacto" />
             .
           </p>

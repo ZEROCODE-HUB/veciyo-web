@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useState } from 'react'
 import Input from './Input'
 import Select from './Select'
@@ -49,7 +50,7 @@ export default function DeclararIncapacidad(props: Props) {
   // Los documentos del país del edificio (25/10/2026).
   const { documentos, error: errorDocumentos } = useDocumentos(props.token)
   if (!parametros || !documentos) {
-    return <p className="text-sm text-ink/60">{error ?? errorDocumentos ?? 'Cargando...'}</p>
+    return <p className="text-sm text-ink/60">{error ?? errorDocumentos ?? tx("Cargando...")}</p>
   }
   return (
     <Formulario
@@ -115,7 +116,7 @@ function Formulario({
       })
       onHecho()
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos guardar la declaración'))
+      setError(porQueFallo(e, tx("No pudimos guardar la declaración")))
       setGuardando(false)
     }
   }
@@ -123,56 +124,54 @@ function Formulario({
   return (
     <div className="space-y-3">
       <p className="text-sm text-ink/70">
-        Úsalo solo si esta persona no puede llenar su registro ni aceptar los
-        términos por sí misma. Vas a responder tú por ella, y tu anfitrión lo
-        va a ver.
+        {tx("Úsalo solo si esta persona no puede llenar su registro ni aceptar los términos por sí misma. Vas a responder tú por ella, y tu anfitrión lo va a ver.")}
       </p>
 
       <Input
-        label="Nombres"
+        label={tx("Nombres")}
         autoCapitalize="words"
         tone="soft"
         value={nombre}
         onChange={(e) => setNombre(soloNombre(e.target.value))}
       />
       <Input
-        label="Apellidos"
+        label={tx("Apellidos")}
         autoCapitalize="words"
         tone="soft"
         value={apellidos}
         onChange={(e) => setApellidos(soloNombre(e.target.value))}
       />
       <Select
-        label="Tipo de documento"
+        label={tx("Tipo de documento")}
         tone="soft"
-        placeholder="Elige"
+        placeholder={tx("Elige")}
         options={tiposDocumento}
         value={tipoDoc}
         onChange={(e) => setTipoDoc(e.target.value as TipoDocumento | '')}
       />
       <Input
-        label="Número de documento"
+        label={tx("Número de documento")}
         tone="soft"
-        placeholder="Tal como aparece en el documento"
+        placeholder={tx("Tal como aparece en el documento")}
         value={documento}
         onChange={(e) => setDocumento(e.target.value)}
       />
       <Input
-        label="¿Por qué no está en capacidad de aceptar los términos y condiciones por sí mismo(a)?"
+        label={tx("¿Por qué no está en capacidad de aceptar los términos y condiciones por sí mismo(a)?")}
         tone="soft"
-        placeholder="Por ejemplo: no sabe leer, tiene una discapacidad visual…"
+        placeholder={tx("Por ejemplo: no sabe leer, tiene una discapacidad visual…")}
         value={motivo}
         onChange={(e) => setMotivo(e.target.value)}
       />
       <Input
-        label="Tu nombre completo, como firma"
+        label={tx("Tu nombre completo, como firma")}
         autoCapitalize="words"
         tone="soft"
         value={firma}
         onChange={(e) => setFirma(soloNombre(e.target.value))}
       />
       <Checkbox
-        label="Declaro que es verdad, y acepto en su nombre los términos y las reglas del edificio"
+        label={tx("Declaro que es verdad, y acepto en su nombre los términos y las reglas del edificio")}
         checked={acepto}
         onChange={(e) => setAcepto(e.target.checked)}
       />
@@ -186,7 +185,7 @@ function Formulario({
           disabled={!completo || guardando}
           onClick={() => void declarar()}
         >
-          {guardando ? 'Guardando…' : 'Declarar y aceptar por esta persona'}
+          {guardando ? tx("Guardando…") : tx("Declarar y aceptar por esta persona")}
         </Button>
         <Button
           type="button"
@@ -194,7 +193,7 @@ function Formulario({
           className="flex-1 py-2.5"
           onClick={onCancelar}
         >
-          Cancelar
+          {tx("Cancelar")}
         </Button>
       </div>
     </div>

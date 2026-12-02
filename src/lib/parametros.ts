@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { supabase } from './supabase'
 
 /**
@@ -46,7 +47,7 @@ async function cargar(cliente: ClienteParametros): Promise<Parametros> {
   const texto = (clave: string): string => {
     const valor = valores.get(clave)
     if (valor === undefined) {
-      throw new Error(`Falta el parámetro "${clave}" (o no es público)`)
+      throw new Error(tx`Falta el parámetro "${clave}" (o no es público)`)
     }
     return valor
   }
@@ -54,7 +55,7 @@ async function cargar(cliente: ClienteParametros): Promise<Parametros> {
     const crudo = texto(clave)
     const n = Number(crudo.trim())
     if (crudo.trim() === '' || !Number.isFinite(n)) {
-      throw new Error(`El parámetro "${clave}" no es un número: "${crudo}"`)
+      throw new Error(tx`El parámetro "${clave}" no es un número: "${crudo}"`)
     }
     return n
   }
@@ -68,7 +69,7 @@ export function parametrosPublicos(
   cliente?: ClienteParametros | null,
 ): Promise<Parametros> {
   const elegido = cliente ?? (supabase as ClienteParametros | null)
-  if (!elegido) return Promise.reject(new Error('Sin conexión con el servidor'))
+  if (!elegido) return Promise.reject(new Error(tx("Sin conexión con el servidor")))
 
   let promesa = guardados.get(elegido)
   if (!promesa) {

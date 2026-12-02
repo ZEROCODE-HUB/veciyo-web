@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import Input from './Input'
 import Card from './Card'
@@ -55,7 +56,7 @@ export default function VehiculosDeLaEstancia({ token, adultos }: Props) {
       .then((v) => vigente && setLista(v))
       .catch(
         (e) =>
-          vigente && setError(porQueFallo(e, 'No pudimos cargar los vehículos')),
+          vigente && setError(porQueFallo(e, tx("No pudimos cargar los vehículos"))),
       )
     /*
       Los estacionamientos limitan los vehículos (hueco 17). Si no llegan, la
@@ -94,9 +95,9 @@ export default function VehiculosDeLaEstancia({ token, adultos }: Props) {
     (limpia.length < parametros.numero('placa_largo_minimo') ||
       limpia.length > parametros.numero('placa_largo_maximo'))
   const errorDePlaca = repetida
-    ? 'Ese vehículo ya está en la lista.'
+    ? tx("Ese vehículo ya está en la lista.")
     : largoMalo && parametros
-      ? `Revisa la placa: entre ${parametros.numero('placa_largo_minimo')} y ${parametros.numero('placa_largo_maximo')} letras y números.`
+      ? tx`Revisa la placa: entre ${parametros.numero('placa_largo_minimo')} y ${parametros.numero('placa_largo_maximo')} letras y números.`
       : ''
 
   // Marca y color también: la portería reconoce el carro por ellos antes de
@@ -125,7 +126,7 @@ export default function VehiculosDeLaEstancia({ token, adultos }: Props) {
       limpiar()
       setAbierto(false)
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos guardar el vehículo'))
+      setError(porQueFallo(e, tx("No pudimos guardar el vehículo")))
     } finally {
       setGuardando(false)
     }
@@ -150,7 +151,7 @@ export default function VehiculosDeLaEstancia({ token, adultos }: Props) {
       })
       setLista(await vehiculosDelPrecheckin(token))
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos guardar quién responde'))
+      setError(porQueFallo(e, tx("No pudimos guardar quién responde")))
     }
   }
 
@@ -160,7 +161,7 @@ export default function VehiculosDeLaEstancia({ token, adultos }: Props) {
       await quitarVehiculo(token, id)
       setLista((previa) => previa.filter((v) => v.id !== id))
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos quitar el vehículo'))
+      setError(porQueFallo(e, tx("No pudimos quitar el vehículo")))
     }
   }
 
@@ -175,38 +176,37 @@ export default function VehiculosDeLaEstancia({ token, adultos }: Props) {
   */
   return (
     <div className="mt-6 space-y-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink/60">Vehículos</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-ink/60">{tx("Vehículos")}</p>
       <p className="text-sm text-ink/70">
-        Si llegan en vehículo, anótalo para que el personal de seguridad lo deje pasar. Si
-        no, sáltate esta parte.
+        {tx("Si llegan en vehículo, anótalo para que el personal de seguridad lo deje pasar. Si no, sáltate esta parte.")}
       </p>
 
       {lista.map((v, i) => (
         <Card key={v.id} className="px-6 py-5 sm:px-10 sm:py-6">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="text-sm font-bold text-ink">Vehículo {i + 1}</p>
+            <p className="text-sm font-bold text-ink">{tx`Vehículo ${i + 1}`}</p>
             <button
               type="button"
               className="text-xs font-semibold text-danger underline underline-offset-2"
               onClick={() => void quitar(v.id)}
             >
-              Quitar
+              {tx("Quitar")}
             </button>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <Recuadro etiqueta="Placa" value={v.placa} />
-            <Recuadro etiqueta="Marca" value={v.marca ?? ''} />
-            <Recuadro etiqueta="Color" value={v.color ?? ''} />
+            <Recuadro etiqueta={tx("Placa")} value={v.placa} />
+            <Recuadro etiqueta={tx("Marca")} value={v.marca ?? ''} />
+            <Recuadro etiqueta={tx("Color")} value={v.color ?? ''} />
           </div>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Recuadro etiqueta="Tipo" value={etiquetaTipo(v.tipo) ?? ''} />
+            <Recuadro etiqueta={tx("Tipo")} value={etiquetaTipo(v.tipo) ?? ''} />
             {v.responsable_invitado_id ? (
-              <Recuadro etiqueta="Responde" value={v.responsable_nombre ?? ''} />
+              <Recuadro etiqueta={tx("Responde")} value={v.responsable_nombre ?? ''} />
             ) : (
               <Select
-                label="Falta decir quién responde por este vehículo"
+                label={tx("Falta decir quién responde por este vehículo")}
                 tone="soft"
-                placeholder="Elige un adulto de la reserva"
+                placeholder={tx("Elige un adulto de la reserva")}
                 options={adultos.map((a) => ({
                   value: a.id,
                   label: `${a.nombre} ${a.apellidos ?? ''}`.trim(),
@@ -230,36 +230,36 @@ export default function VehiculosDeLaEstancia({ token, adultos }: Props) {
 
       {cupo.lleno ? null : abierto ? (
         <Card className="px-6 py-5 sm:px-10 sm:py-6">
-          <p className="mb-3 text-sm font-bold text-ink">Vehículo {lista.length + 1}</p>
+          <p className="mb-3 text-sm font-bold text-ink">{tx`Vehículo ${lista.length + 1}`}</p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Input
-              label="Placa *"
+              label={tx("Placa *")}
               tone="soft"
-              placeholder="Escribe la placa"
+              placeholder={tx("Escribe la placa")}
               value={placa}
               error={errorDePlaca}
               onChange={(e) => setPlaca(normalizarPlaca(e.target.value))}
             />
             <Input
-              label="Marca *"
+              label={tx("Marca *")}
               tone="soft"
-              placeholder="Escribe la marca"
+              placeholder={tx("Escribe la marca")}
               value={marca}
               onChange={(e) => setMarca(e.target.value)}
             />
             <Input
-              label="Color *"
+              label={tx("Color *")}
               tone="soft"
-              placeholder="Escribe el color"
+              placeholder={tx("Escribe el color")}
               value={color}
               onChange={(e) => setColor(e.target.value)}
             />
           </div>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Select
-              label="Adulto responsable del vehículo *"
+              label={tx("Adulto responsable del vehículo *")}
               tone="soft"
-              placeholder="Elige"
+              placeholder={tx("Elige")}
               options={adultos.map((a) => ({
                 value: a.id,
                 label: `${a.nombre} ${a.apellidos ?? ''}`.trim(),
@@ -268,9 +268,9 @@ export default function VehiculosDeLaEstancia({ token, adultos }: Props) {
               onChange={(e) => setResponsableId(e.target.value)}
             />
             <Select
-              label="Tipo"
+              label={tx("Tipo")}
               tone="soft"
-              placeholder="Elige"
+              placeholder={tx("Elige")}
               options={tipos.opciones}
               value={tipo}
               onChange={(e) => setTipo(e.target.value as TipoVehiculo | '')}
@@ -283,7 +283,7 @@ export default function VehiculosDeLaEstancia({ token, adultos }: Props) {
               disabled={!completo || guardando}
               onClick={() => void anadir()}
             >
-              {guardando ? 'Guardando…' : 'Guardar vehículo'}
+              {guardando ? tx("Guardando…") : tx("Guardar vehículo")}
             </Button>
             <Button
               type="button"
@@ -294,7 +294,7 @@ export default function VehiculosDeLaEstancia({ token, adultos }: Props) {
                 setAbierto(false)
               }}
             >
-              Cancelar
+              {tx("Cancelar")}
             </Button>
           </div>
         </Card>
@@ -305,7 +305,7 @@ export default function VehiculosDeLaEstancia({ token, adultos }: Props) {
           className="w-full py-2.5"
           onClick={() => setAbierto(true)}
         >
-          + Añadir un vehículo
+          {tx("+ Añadir un vehículo")}
         </Button>
       )}
 

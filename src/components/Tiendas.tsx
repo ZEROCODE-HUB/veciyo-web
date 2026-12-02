@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import { parametrosPublicos } from '../lib/parametros'
 
@@ -51,9 +52,9 @@ export default function Tiendas() {
           href={enlaces[t.clave]}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Descargar en ${t.nombre}`}
+          aria-label={tx`Descargar en ${t.nombre}`}
         >
-          <img src={t.imagen} alt={`Descargar en ${t.nombre}`} className="h-11 w-auto" />
+          <img src={t.imagen} alt={tx`Descargar en ${t.nombre}`} className="h-11 w-auto" />
         </a>
       ))}
     </div>

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { supabase } from './supabase'
 import { megabytesABytes, parametrosPublicos } from './parametros'
 import { revisarFoto } from './fotoDelDocumento'
@@ -36,7 +37,7 @@ export interface ClientePrecheckin {
 
 function conexion(cliente?: ClientePrecheckin | null): ClientePrecheckin {
   const elegido = cliente ?? (supabase as ClientePrecheckin | null)
-  if (!elegido) throw new Error('Sin conexión con el servidor')
+  if (!elegido) throw new Error(tx("Sin conexión con el servidor"))
   return elegido
 }
 
@@ -247,7 +248,7 @@ async function nombreProvisional(cliente?: ClientePrecheckin | null): Promise<st
 async function comprobarTamano(archivo: File): Promise<void> {
   const topeMb = (await parametrosPublicos()).numero('archivo_tamano_maximo_mb')
   if (archivo.size > megabytesABytes(topeMb)) {
-    throw new Error(`El archivo pesa demasiado: el tope son ${topeMb} MB`)
+    throw new Error(tx`El archivo pesa demasiado: el tope son ${topeMb} MB`)
   }
 }
 
@@ -341,17 +342,17 @@ export async function fichaDelPrecheckin(
  * para que el desajuste no viva escondido en un `value` de un `<option>`.
  */
 export const TIPOS_DOCUMENTO = [
-  { value: 'cedula_ciudadania', label: 'Cédula de ciudadanía' },
-  { value: 'cedula_extranjeria', label: 'Cédula de extranjería' },
-  { value: 'pasaporte', label: 'Pasaporte' },
+  { value: 'cedula_ciudadania', label: tx("Cédula de ciudadanía") },
+  { value: 'cedula_extranjeria', label: tx("Cédula de extranjería") },
+  { value: 'pasaporte', label: tx("Pasaporte") },
   { value: 'dni', label: 'DNI' },
-  { value: 'carne_extranjeria', label: 'Carné de extranjería' },
-  { value: 'pep', label: 'Permiso especial de permanencia (ya no vigente)' },
+  { value: 'carne_extranjeria', label: tx("Carné de extranjería") },
+  { value: 'pep', label: tx("Permiso especial de permanencia (ya no vigente)") },
   /*
     El PEP venezolano perdió validez en marzo de 2023; el que se pide hoy es
     el PPT. La base ya lo tenía y la pantalla no lo ofrecía (14/10/2026).
   */
-  { value: 'ppt', label: 'Permiso por protección temporal (PPT)' },
+  { value: 'ppt', label: tx("Permiso por protección temporal (PPT)") },
   /*
     Los dos de un menor en Colombia. Faltaban, y se vio al decidir el
     09/10/2026 que a un menor también se le pide su documento: la lista no
@@ -359,8 +360,8 @@ export const TIPOS_DOCUMENTO = [
     --«cédula de ciudadanía» para un niño de siete años-- y eso viaja tal cual
     al ministerio.
   */
-  { value: 'registro_civil', label: 'Registro civil de nacimiento' },
-  { value: 'tarjeta_identidad', label: 'Tarjeta de identidad' },
+  { value: 'registro_civil', label: tx("Registro civil de nacimiento") },
+  { value: 'tarjeta_identidad', label: tx("Tarjeta de identidad") },
 ] as const
 
 export type TipoDocumento = (typeof TIPOS_DOCUMENTO)[number]['value']
@@ -802,7 +803,7 @@ export async function cerrarPrecheckin(
     base ??
     (typeof window !== 'undefined' ? window.location.origin : undefined)
   if (!origen) {
-    throw new Error('Hace falta saber el dominio para armar el acceso')
+    throw new Error(tx("Hace falta saber el dominio para armar el acceso"))
   }
 
   return `${origen}/invitacion?token=${data as string}`
@@ -866,7 +867,7 @@ export async function subirDocumentoPrecheckin(
   invitadoId?: string,
 ): Promise<void> {
   const url = import.meta.env.VITE_SUPABASE_URL
-  if (!url) throw new Error('Sin conexión con el servidor')
+  if (!url) throw new Error(tx("Sin conexión con el servidor"))
   /*
     Reducida a 2000 px antes de subirla (05/11/2026): la foto de un celular
     de hoy pesa 4-8 MB, un tercio más en base64, y pasaba del tope. Si el
@@ -882,7 +883,7 @@ export async function subirDocumentoPrecheckin(
   const base64 = await new Promise<string>((listo, falla) => {
     const lector = new FileReader()
     lector.onload = () => listo(String(lector.result).split(',')[1] ?? '')
-    lector.onerror = () => falla(new Error('No se pudo leer la imagen'))
+    lector.onerror = () => falla(new Error(tx("No se pudo leer la imagen")))
     lector.readAsDataURL(archivo)
   })
 
@@ -904,7 +905,7 @@ export async function subirDocumentoPrecheckin(
   if (!respuesta.ok) {
     const cuerpo = await respuesta.json().catch(() => ({}))
     throw new Error(
-      (cuerpo as { error?: string }).error ?? 'No se pudo guardar el documento',
+      (cuerpo as { error?: string }).error ?? tx("No se pudo guardar el documento"),
     )
   }
 }
@@ -934,13 +935,13 @@ export async function subirAutorizacionMenor(
   adicional = false,
 ): Promise<void> {
   const url = import.meta.env.VITE_SUPABASE_URL
-  if (!url) throw new Error('Sin conexión con el servidor')
+  if (!url) throw new Error(tx("Sin conexión con el servidor"))
   await comprobarTamano(archivo)
 
   const base64 = await new Promise<string>((listo, falla) => {
     const lector = new FileReader()
     lector.onload = () => listo(String(lector.result).split(',')[1] ?? '')
-    lector.onerror = () => falla(new Error('No se pudo leer el archivo'))
+    lector.onerror = () => falla(new Error(tx("No se pudo leer el archivo")))
     lector.readAsDataURL(archivo)
   })
 
@@ -959,7 +960,7 @@ export async function subirAutorizacionMenor(
   if (!respuesta.ok) {
     const cuerpo = await respuesta.json().catch(() => ({}))
     throw new Error(
-      (cuerpo as { error?: string }).error ?? 'No se pudo guardar la autorización',
+      (cuerpo as { error?: string }).error ?? tx("No se pudo guardar la autorización"),
     )
   }
 }
@@ -1024,7 +1025,7 @@ export async function subirLoElegido(
 /** Cómo se dice que la persona quedó, pero algo de lo elegido no subió. */
 export function avisoDeLoQueNoSubio(fallos: string[]): string | null {
   if (fallos.length === 0) return null
-  return `Lo añadimos, pero no pudimos subir ${fallos.join(' ni ')}. Inténtalo de nuevo desde su ficha.`
+  return tx`Lo añadimos, pero no pudimos subir ${fallos.join(' ni ')}. Inténtalo de nuevo desde su ficha.`
 }
 
 /* ========================================================================== *
@@ -1278,7 +1279,7 @@ export function avisoDeLlegada(
   dias: number,
 ): string | null {
   if (estado === 'proxima') return textoDeLaCuentaAtras(dias)
-  if (estado === 'en_curso') return dias === 0 ? 'Tu ingreso es hoy' : 'Tu estancia ya empezó'
+  if (estado === 'en_curso') return dias === 0 ? tx("Tu ingreso es hoy") : tx("Tu estancia ya empezó")
   return null
 }
 
@@ -1287,9 +1288,9 @@ export function avisoDeLlegada(
  * tu llegada» con la reserva de hoy (QA 23/10/2026).
  */
 export function textoDeLaCuentaAtras(dias: number): string {
-  if (dias <= 0) return 'Tu ingreso es hoy'
-  if (dias === 1) return 'Tu ingreso es mañana'
-  return `Tu ingreso es en ${dias} días`
+  if (dias <= 0) return tx("Tu ingreso es hoy")
+  if (dias === 1) return tx("Tu ingreso es mañana")
+  return tx`Tu ingreso es en ${dias} días`
 }
 
 /**
@@ -1297,12 +1298,12 @@ export function textoDeLaCuentaAtras(dias: number): string {
  * se enseña al terminar y al elegir «Crear una cuenta» (23/10/2026).
  */
 export const POR_QUE_CREAR_LA_CUENTA = [
-  'Puedes volver a esta reserva para editar datos.',
-  'Guardaremos tus datos para acelerar tu registro en cualquier edificio Veciyo.',
-  'Abrir el libro del alojamiento —wifi, puerta e instrucciones de tu anfitrión— mientras dure tu estadía.',
-  'Hablar con portería y reservar zonas comunes desde la aplicación.',
-  'Conocer las notificaciones del edificio.',
-  'Registrar tus propias visitas (si está permitido por tu anfitrión).',
+  tx("Puedes volver a esta reserva para editar datos."),
+  tx("Guardaremos tus datos para acelerar tu registro en cualquier edificio Veciyo."),
+  tx("Abrir el libro del alojamiento —wifi, puerta e instrucciones de tu anfitrión— mientras dure tu estadía."),
+  tx("Hablar con portería y reservar zonas comunes desde la aplicación."),
+  tx("Conocer las notificaciones del edificio."),
+  tx("Registrar tus propias visitas (si está permitido por tu anfitrión)."),
 ]
 
 /** Las reglas del edificio para huéspedes, por secciones. */
@@ -1428,17 +1429,17 @@ export function cupoDeVehiculos(
     return {
       lleno: true,
       texto:
-        'Este alojamiento no tiene estacionamiento para huéspedes: no se pueden registrar vehículos. Si llegan en uno, tendrá que quedarse fuera del edificio.',
+        tx("Este alojamiento no tiene estacionamiento para huéspedes: no se pueden registrar vehículos. Si llegan en uno, tendrá que quedarse fuera del edificio."),
     }
   }
-  const plazas = estacionamientos === 1 ? '1 estacionamiento' : `${estacionamientos} estacionamientos`
+  const plazas = estacionamientos === 1 ? tx("1 estacionamiento") : tx`${estacionamientos} estacionamientos`
   if (registrados >= estacionamientos) {
     return {
       lleno: true,
-      texto: `El alojamiento tiene ${plazas} para huéspedes y ya están ocupados: no caben más vehículos.`,
+      texto: tx`El alojamiento tiene ${plazas} para huéspedes y ya están ocupados: no caben más vehículos.`,
     }
   }
-  return { lleno: false, texto: `Caben hasta ${estacionamientos}: el alojamiento tiene ${plazas} para huéspedes.` }
+  return { lleno: false, texto: tx`Caben hasta ${estacionamientos}: el alojamiento tiene ${plazas} para huéspedes.` }
 }
 
 export async function guardarVehiculo(

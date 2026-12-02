@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useRef, type ReactNode } from 'react'
 
 interface ModalProps {
@@ -80,7 +81,7 @@ export default function Modal({ abierto, titulo, onCerrar, children }: ModalProp
           <button
             type="button"
             onClick={onCerrar}
-            aria-label="Cerrar"
+            aria-label={tx("Cerrar")}
             className="-mr-1 -mt-1 shrink-0 rounded-full p-1.5 text-ink/50 transition hover:bg-ink/5 hover:text-ink"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">

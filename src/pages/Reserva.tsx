@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
@@ -24,12 +25,12 @@ const AVISOS: Record<string, Aviso> = {
   preparando: {
     tono: 'info',
     texto:
-      'Todavía estamos preparando tu reserva. Si acabas de reservar, vuelve a intentarlo en un rato. Si el código no es este, revisa el enlace que te mandó tu anfitrión.',
+      tx("Todavía estamos preparando tu reserva. Si acabas de reservar, vuelve a intentarlo en un rato. Si el código no es este, revisa el enlace que te mandó tu anfitrión."),
   },
   cerrado: {
     tono: 'info',
     texto:
-      'El preregistro de esta reserva ya está hecho. No hace falta que hagas nada más: al llegar, el personal de seguridad te recibe con esto ya listo.',
+      tx("El preregistro de esta reserva ya está hecho. No hace falta que hagas nada más: al llegar, el personal de seguridad te recibe con esto ya listo."),
   },
 }
 
@@ -51,10 +52,10 @@ export default function Reserva() {
         return
       }
       setAviso(
-        AVISOS[estado] ?? { tono: 'error', texto: 'No pudimos abrir tu reserva.' },
+        AVISOS[estado] ?? { tono: 'error', texto: tx("No pudimos abrir tu reserva.") },
       )
     } catch (e) {
-      setAviso({ tono: 'error', texto: porQueFallo(e, 'No pudimos abrir tu reserva') })
+      setAviso({ tono: 'error', texto: porQueFallo(e, tx("No pudimos abrir tu reserva")) })
     } finally {
       setBuscando(false)
     }
@@ -69,14 +70,14 @@ export default function Reserva() {
       <div className="mx-auto max-w-[520px] px-4 py-14">
         <Card className="px-6 py-10 sm:px-10">
           <h1 className="text-center font-display text-3xl font-bold text-ink">
-            Tu preregistro
+            {tx("Tu preregistro")}
           </h1>
           <p className="mt-3 text-center text-base text-ink/60">
-            Reserva <span className="font-bold text-ink">{codigo.toUpperCase()}</span>.
+            {tx("Reserva")}{" "}<span className="font-bold text-ink">{codigo.toUpperCase()}</span>.
           </p>
 
           {buscando && (
-            <p className="mt-6 text-center text-sm text-ink/60">Buscando tu reserva…</p>
+            <p className="mt-6 text-center text-sm text-ink/60">{tx("Buscando tu reserva…")}</p>
           )}
 
           {aviso && (
@@ -93,7 +94,7 @@ export default function Reserva() {
 
           {!buscando && aviso && (
             <Button type="button" className="mt-6 w-full py-3.5" onClick={() => void abrir()}>
-              Volver a intentarlo
+              {tx("Volver a intentarlo")}
             </Button>
           )}
         </Card>

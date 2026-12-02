@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useLocation, useNavigate, Navigate } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
 import Card from '../components/Card'
@@ -46,10 +47,10 @@ export default function Validation() {
     <MainLayout header="default" bg="soft">
       <div className="mx-auto max-w-[820px] px-4 py-10 sm:px-6 lg:px-8">
         <h1 className="text-center font-display text-3xl font-bold text-ink sm:text-[34px]">
-          Validación de huéspedes
+          {tx("Validación de huéspedes")}
         </h1>
         <p className="mx-auto mt-3 max-w-lg text-center text-base text-ink/60">
-          Revisa el estado de cada huésped registrado antes de continuar.
+          {tx("Revisa el estado de cada huésped registrado antes de continuar.")}
         </p>
 
         <div className="mt-8 space-y-6">
@@ -71,17 +72,17 @@ export default function Validation() {
                         <h3 className="text-lg font-bold text-ink">{h.nombre}</h3>
                         {h.principal && (
                           <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-semibold text-brand">
-                            Principal
+                            {tx("Principal")}
                           </span>
                         )}
                         {h.esMenor && (
                           <span className="rounded-full bg-gold/10 px-2.5 py-0.5 text-xs font-semibold text-gold">
-                            Menor de edad
+                            {tx("Menor de edad")}
                           </span>
                         )}
                       </div>
                       {h.identificacion && (
-                        <p className="mt-0.5 text-sm text-ink/60">Identificación: {h.identificacion}</p>
+                        <p className="mt-0.5 text-sm text-ink/60">{tx`Identificación: ${h.identificacion}`}</p>
                       )}
                     </div>
                     <div
@@ -89,20 +90,20 @@ export default function Validation() {
                         completo ? 'bg-success/10 text-success' : 'bg-gold/10 text-gold'
                       }`}
                     >
-                      {completo ? 'Completo' : 'En revisión'}
+                      {completo ? tx("Completo") : tx("En revisión")}
                     </div>
                   </div>
                 </div>
                 <div className="border-t border-line px-6 py-4 sm:px-8">
                   <div className="space-y-1.5">
                     <Hito estado={h.documentoSubido ? 'hecho' : 'pendiente'}>
-                      {h.documentoSubido ? 'Subida de documentos' : 'Documentos: los revisa el personal de seguridad al llegar'}
+                      {h.documentoSubido ? tx("Subida de documentos") : tx("Documentos: los revisa el personal de seguridad al llegar")}
                     </Hito>
                     {h.esMenor ? null : h.exento ? (
-                      <Hito estado="exento">Exento de aceptación de Términos y Condiciones</Hito>
+                      <Hito estado="exento">{tx("Exento de aceptación de Términos y Condiciones")}</Hito>
                     ) : (
                       <Hito estado={h.terminosAceptados ? 'hecho' : 'pendiente'}>
-                        Aceptación de Términos y Condiciones
+                        {tx("Aceptación de Términos y Condiciones")}
                       </Hito>
                     )}
                   </div>
@@ -118,7 +119,7 @@ export default function Validation() {
             className="w-full max-w-md py-3.5"
             onClick={() => navigate('/download-app', { state: { acceso: estado?.acceso } })}
           >
-            Continuar
+            {tx("Continuar")}
           </Button>
         </div>
       </div>

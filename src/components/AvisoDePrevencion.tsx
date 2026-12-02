@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useState, type ReactNode } from 'react'
 import MainLayout from '../layouts/MainLayout'
 import Card from './Card'
@@ -35,11 +36,7 @@ const CLAVE = 'veciyo_aviso_prevencion_visto'
 
 /** El mismo texto que enseña la aplicación al anfitrión. */
 export const TEXTO_DE_PREVENCION =
-  'Este condominio está comprometido en proteger la integridad de los ' +
-  'menores de edad y prevenir la explotación comercial sexual de las niñas, ' +
-  'niños y adolescentes. Si el invitado es menor de edad, debe ' +
-  'ingresar con su padre, madre o tutor legal, con la documentación ' +
-  'respectiva.'
+  tx("Este condominio está comprometido en proteger la integridad de los menores de edad y prevenir la explotación comercial sexual de las niñas, niños y adolescentes. Si el invitado es menor de edad, debe ingresar con su padre, madre o tutor legal, con la documentación respectiva.")
 
 function yaLoVio(): boolean {
   try {
@@ -76,13 +73,13 @@ export default function AvisoDePrevencion({ children }: { children: ReactNode })
             <Loading size="sm" />
           </div>
           <h1 className="mt-5 font-display text-2xl font-extrabold text-ink">
-            Antes de empezar
+            {tx("Antes de empezar")}
           </h1>
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-ink/80">
             {TEXTO_DE_PREVENCION}
           </p>
           <p className="mx-auto mt-3 max-w-md text-sm text-ink/60">
-            El personal de seguridad comprueba la identidad de cada persona al llegar.
+            {tx("El personal de seguridad comprueba la identidad de cada persona al llegar.")}
           </p>
           <Button
             type="button"
@@ -92,7 +89,7 @@ export default function AvisoDePrevencion({ children }: { children: ReactNode })
               setVisto(true)
             }}
           >
-            Entendido
+            {tx("Entendido")}
           </Button>
         </Card>
       </div>

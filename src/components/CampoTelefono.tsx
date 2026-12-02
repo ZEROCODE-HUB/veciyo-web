@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { PAIS_POR_DEFECTO, paisPorCodigo } from '../lib/paises'
 import TextoDeEtiqueta from './TextoDeEtiqueta'
 import CampoPais from './CampoPais'
@@ -31,7 +32,7 @@ export default function CampoTelefono({
   onCodigoPaisChange,
   telefono,
   onTelefonoChange,
-  placeholder = 'Número de teléfono',
+  placeholder = tx("Número de teléfono"),
   tone = 'default',
 }: Props) {
   const fondo = tone === 'soft' ? 'bg-ink/[0.03]' : 'bg-white'
@@ -56,7 +57,7 @@ export default function CampoTelefono({
           value={paisPorCodigo(codigoPais) ? codigoPais : PAIS_POR_DEFECTO}
           onChange={onCodigoPaisChange}
           conPrefijo
-          ariaLabel="País del teléfono"
+          ariaLabel={tx("País del teléfono")}
           className="w-28 shrink-0 sm:w-40"
           claseBoton={`rounded-2xl border border-ink/10 px-3 py-3.5 ${fondo}`}
         />

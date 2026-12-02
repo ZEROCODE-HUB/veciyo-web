@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import BackgroundCarousel from '../components/BackgroundCarousel'
@@ -83,28 +84,28 @@ export default function Invitation() {
         <div className="w-full max-w-[640px] rounded-2xl border border-white/30 bg-white/40 px-5 py-8 shadow-2xl shadow-black/10 backdrop-blur-2xl sm:px-14 sm:py-14">
           {estado.tipo === 'cargando' && (
             <p className="text-center text-base text-ink/80">
-              Buscando tu invitación…
+              {tx("Buscando tu invitación…")}
             </p>
           )}
 
           {estado.tipo === 'sin-token' && (
             <Mensaje
-              titulo="Este enlace está incompleto"
-              detalle="Abre el enlace tal como te llegó, sin recortarlo. Si lo copiaste a mano, puede haberse perdido un trozo."
+              titulo={tx("Este enlace está incompleto")}
+              detalle={tx("Abre el enlace tal como te llegó, sin recortarlo. Si lo copiaste a mano, puede haberse perdido un trozo.")}
             />
           )}
 
           {estado.tipo === 'invalida' && (
             <Mensaje
-              titulo="No encontramos esta invitación"
-              detalle="Puede que se haya revocado o que el enlace no sea correcto. Pídele a quien te invitó que te mande uno nuevo."
+              titulo={tx("No encontramos esta invitación")}
+              detalle={tx("Puede que se haya revocado o que el enlace no sea correcto. Pídele a quien te invitó que te mande uno nuevo.")}
             />
           )}
 
           {estado.tipo === 'vencida' && (
             <Mensaje
-              titulo="Esta invitación ya venció"
-              detalle={`Se emitió para ${estado.datos.correo}. Pídele a quien te invitó que te mande una nueva.`}
+              titulo={tx("Esta invitación ya venció")}
+              detalle={tx`Se emitió para ${estado.datos.correo}. Pídele a quien te invitó que te mande una nueva.`}
             />
           )}
 
@@ -148,7 +149,7 @@ function Detalle({
   return (
     <>
       <h1 className="text-center font-display text-3xl font-extrabold text-ink sm:text-[34px]">
-        {esHuesped ? 'Te esperan en ' : 'Te invitaron a '}
+        {esHuesped ? `${tx("Te esperan en")} ` : `${tx("Te invitaron a")} `}
         {datos.condominio}
       </h1>
       {/*
@@ -159,24 +160,24 @@ function Detalle({
       */}
       <p className="mx-auto mt-4 max-w-md text-center text-base leading-relaxed text-ink/80">
         {esHuesped
-          ? 'Entra a Veciyo para ver tu alojamiento durante la estadía.'
+          ? tx("Entra a Veciyo para ver tu alojamiento durante la estadía.")
           : datos.unidad
-            ? 'Abre tu invitación en la app de Veciyo para entrar a la vivienda que te asignaron.'
-            : 'Abre tu invitación en la app de Veciyo para entrar a tu edificio.'}
+            ? tx("Abre tu invitación en la app de Veciyo para entrar a la vivienda que te asignaron.")
+            : tx("Abre tu invitación en la app de Veciyo para entrar a tu edificio.")}
       </p>
 
       <div className="mt-8 rounded-xl border border-white/30 bg-white/40 px-4 py-5 sm:px-6 shadow-lg backdrop-blur-md">
         <div className="grid grid-cols-2 gap-x-6 gap-y-3">
-          <Dato etiqueta="Nombre" valor={datos.nombre} ancho />
-          <Dato etiqueta="Correo" valor={datos.correo} ancho />
-          {datos.unidad && <Dato etiqueta="Vivienda" valor={datos.unidad} />}
+          <Dato etiqueta={tx("Nombre")} valor={datos.nombre} ancho />
+          <Dato etiqueta={tx("Correo")} valor={datos.correo} ancho />
+          {datos.unidad && <Dato etiqueta={tx("Vivienda")} valor={datos.unidad} />}
           <Dato
-            etiqueta="Rol"
+            etiqueta={tx("Rol")}
             valor={ETIQUETA_ROL[datos.rol] ?? datos.rol}
           />
           {esHuesped && datos.vigente_hasta && (
             <Dato
-              etiqueta="Tu estadía"
+              etiqueta={tx("Tu estadía")}
               ancho
               valor={
                 datos.vigente_desde
@@ -199,21 +200,18 @@ function Detalle({
         `/invitacion`--. Así que se dice, en vez de fingir un botón.
       */}
       <div className="mt-8 rounded-xl border border-white/30 bg-white/40 px-4 py-4 sm:mt-10 sm:px-5 text-left backdrop-blur-md">
-        <p className="text-sm font-bold text-ink">Cómo entrar</p>
+        <p className="text-sm font-bold text-ink">{tx("Cómo entrar")}</p>
         <ol className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink/80">
           <li>
-            1. Pulsa «Abrir Veciyo». Si todavía no tienes la app, te lleva a la tienda de tu
-            celular para descargarla.
+            {tx("1. Pulsa «Abrir Veciyo». Si todavía no tienes la app, te lleva a la tienda de tu celular para descargarla.")}
           </li>
           <li>
-            2. La app te enseña la invitación y te dice si tienes que iniciar sesión o crear tu
-            cuenta con <strong className="break-all">{datos.correo}</strong>.
+            {tx("2. La app te enseña la invitación y te dice si tienes que iniciar sesión o crear tu cuenta con")}{" "}<strong className="break-all">{datos.correo}</strong>.
           </li>
-          <li>3. Acepta la invitación.</li>
+          <li>{tx("3. Acepta la invitación.")}</li>
         </ol>
         <p className="mt-3 text-xs text-ink/60">
-          Tiene que ser ese correo exacto. Con otro, la invitación no se puede
-          aceptar.
+          {tx("Tiene que ser ese correo exacto. Con otro, la invitación no se puede aceptar.")}
         </p>
         {/*
           Una sola forma de invitar, para todos los roles (16/11/2026, cliente:
@@ -231,7 +229,7 @@ function Detalle({
             }
             className="mt-4 block w-full rounded-xl bg-brand px-4 py-3 text-center text-sm font-bold text-white transition-opacity hover:opacity-90"
           >
-            Abrir Veciyo
+            {tx("Abrir Veciyo")}
           </button>
         )}
         {/*
@@ -239,7 +237,7 @@ function Detalle({
           ya decidió crear su cuenta (16/10/2026).
         */}
         <p className="mt-5 text-center text-xs font-semibold text-ink/70">
-          También puedes descargar la aplicación
+          {tx("También puedes descargar la aplicación")}
         </p>
         <div className="mt-2">
           <Tiendas />

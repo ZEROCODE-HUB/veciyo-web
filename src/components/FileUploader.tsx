@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useRef, useState } from 'react'
 import { revisarFoto } from '../lib/fotoDelDocumento'
 
@@ -38,7 +39,7 @@ interface FileUploaderProps {
  */
 export default function FileUploader({
   title,
-  hint = 'Haz clic o arrastra y suelta para subir',
+  hint = tx("Haz clic o arrastra y suelta para subir"),
   tone = 'soft',
   compact = false,
   accept = 'image/*',
@@ -122,7 +123,7 @@ export default function FileUploader({
             onClick={() => camaraRef.current?.click()}
             className="w-full rounded-xl border border-brand/40 py-2.5 text-sm font-semibold text-brand hover:bg-brand/5"
           >
-            📷 Tomar la foto con la cámara
+            {tx("📷 Tomar la foto con la cámara")}
           </button>
           <input
             ref={camaraRef}

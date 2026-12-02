@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useState } from 'react'
 import { POR_QUE_CREAR_LA_CUENTA } from '../lib/precheckin'
 import Input from './Input'
@@ -49,14 +50,14 @@ export default function ComoEntrar({ onListo }: Props) {
         password: clave,
       })
       if (fallo) {
-        setError('El correo o la contraseña no coinciden.')
+        setError(tx("El correo o la contraseña no coinciden."))
         return
       }
       setClave('')
       recordarEntrada('sesion')
       onListo()
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos iniciar sesión'))
+      setError(porQueFallo(e, tx("No pudimos iniciar sesión")))
     } finally {
       setTrabajando(false)
     }
@@ -66,11 +67,10 @@ export default function ComoEntrar({ onListo }: Props) {
     return (
       <div className="mt-8 space-y-3 text-left">
         <p className="text-sm font-semibold text-ink">
-          ¿Ya tienes una cuenta en Veciyo? Inicia sesión y utiliza tus datos ya
-          guardados
+          {tx("¿Ya tienes una cuenta en Veciyo? Inicia sesión y utiliza tus datos ya guardados")}
         </p>
         <Input
-          label="Correo de tu cuenta"
+          label={tx("Correo de tu cuenta")}
           type="email"
           tone="soft"
           autoComplete="email"
@@ -78,7 +78,7 @@ export default function ComoEntrar({ onListo }: Props) {
           onChange={(e) => setCorreo(e.target.value)}
         />
         <Input
-          label="Contraseña"
+          label={tx("Contraseña")}
           type="password"
           tone="soft"
           autoComplete="current-password"
@@ -96,7 +96,7 @@ export default function ComoEntrar({ onListo }: Props) {
             disabled={trabajando || !correo.includes('@') || !clave}
             onClick={() => void entrar()}
           >
-            {trabajando ? 'Entrando…' : 'Iniciar sesión'}
+            {trabajando ? tx("Entrando…") : tx("Iniciar sesión")}
           </Button>
           <Button
             type="button"
@@ -104,7 +104,7 @@ export default function ComoEntrar({ onListo }: Props) {
             className="flex-1 py-3"
             onClick={() => setAbierto(false)}
           >
-            Volver
+            {tx("Volver")}
           </Button>
         </div>
       </div>
@@ -114,7 +114,7 @@ export default function ComoEntrar({ onListo }: Props) {
   return (
     <div className="mt-10 flex flex-col gap-3">
       <Button type="button" className="w-full py-3.5" onClick={() => elegir('invitado')}>
-        Entrar como invitado
+        {tx("Entrar como invitado")}
       </Button>
       <Button
         type="button"
@@ -122,7 +122,7 @@ export default function ComoEntrar({ onListo }: Props) {
         className="w-full py-3.5"
         onClick={() => elegir('crear_cuenta')}
       >
-        Crear una cuenta
+        {tx("Crear una cuenta")}
       </Button>
       {/*
         Las ventajas de la cuenta, para quien duda (QA 23/10/2026). Las mismas
@@ -130,7 +130,7 @@ export default function ComoEntrar({ onListo }: Props) {
       */}
       <details className="rounded-xl bg-surface-soft px-4 py-3 text-sm text-ink/80">
         <summary className="cursor-pointer font-semibold text-ink">
-          ¿Para qué crear una cuenta?
+          {tx("¿Para qué crear una cuenta?")}
         </summary>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           {POR_QUE_CREAR_LA_CUENTA.map((texto) => (
@@ -145,7 +145,7 @@ export default function ComoEntrar({ onListo }: Props) {
           className="w-full py-3.5"
           onClick={() => setAbierto(true)}
         >
-          Iniciar sesión
+          {tx("Iniciar sesión")}
         </Button>
       )}
     </div>

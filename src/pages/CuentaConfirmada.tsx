@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import MainLayout from '../layouts/MainLayout'
 import Card from '../components/Card'
 import { CheckIcon } from '../components/icons'
@@ -26,12 +27,10 @@ export default function CuentaConfirmada() {
           {error ? (
             <>
               <h1 className="font-display text-2xl font-extrabold text-ink">
-                Este enlace ya no sirve
+                {tx("Este enlace ya no sirve")}
               </h1>
               <p className="mt-3 text-sm text-ink/70">
-                Puede que ya lo hayas usado o que haya vencido. Abre la app
-                Veciyo e intenta entrar con tu correo y tu contraseña; si no te
-                deja, pide que te enviemos otro correo de confirmación.
+                {tx("Puede que ya lo hayas usado o que haya vencido. Abre la app Veciyo e intenta entrar con tu correo y tu contraseña; si no te deja, pide que te enviemos otro correo de confirmación.")}
               </p>
             </>
           ) : (
@@ -40,10 +39,10 @@ export default function CuentaConfirmada() {
                 <CheckIcon className="h-8 w-8 text-success" />
               </div>
               <h1 className="mt-6 font-display text-2xl font-extrabold text-ink">
-                Tu correo quedó confirmado
+                {tx("Tu correo quedó confirmado")}
               </h1>
               <p className="mt-3 text-sm text-ink/70">
-                Vuelve a la app Veciyo: tu sesión se abre sola.
+                {tx("Vuelve a la app Veciyo: tu sesión se abre sola.")}
               </p>
             </>
           )}
@@ -51,10 +50,10 @@ export default function CuentaConfirmada() {
             href="veciyo://"
             className="mt-6 inline-block rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white"
           >
-            Abrir Veciyo
+            {tx("Abrir Veciyo")}
           </a>
           <p className="mt-3 text-xs text-ink/60">
-            Si el botón no abre la app, ábrela tú desde el celular.
+            {tx("Si el botón no abre la app, ábrela tú desde el celular.")}
           </p>
         </Card>
       </div>

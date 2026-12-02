@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { createClient } from '@supabase/supabase-js'
 
 /**
@@ -66,14 +67,14 @@ export async function consultarInvitacion(
 
 /** Las etiquetas que ve la gente; el enum vive en la base. */
 export const ETIQUETA_ROL: Record<string, string> = {
-  propietario: 'Propietario',
-  inquilino_lider: 'Inquilino líder',
-  residente: 'Residente',
-  corresidente: 'Corresidente',
-  coadministrador: 'Coadministrador',
-  huesped_temporal: 'Huésped temporal',
-  administrador: 'Administrador',
-  guardia: 'Portería',
+  propietario: tx("Propietario"),
+  inquilino_lider: tx("Inquilino líder"),
+  residente: tx("Residente"),
+  corresidente: tx("Corresidente"),
+  coadministrador: tx("Coadministrador"),
+  huesped_temporal: tx("Huésped temporal"),
+  administrador: tx("Administrador"),
+  guardia: tx("Portería"),
 }
 
 /** `yyyy-MM-dd` → `dd/MM/yyyy`, sin construir un Date que corra el día. */

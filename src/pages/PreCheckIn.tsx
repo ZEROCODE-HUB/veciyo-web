@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
@@ -146,7 +147,7 @@ export default function PreCheckIn() {
     Boolean(revision.frente.huella && revision.reverso.huella) &&
     distancia(revision.frente.huella, revision.reverso.huella) <= MISMA_FOTO
   const avisoReverso = mismaFoto
-    ? 'Parece la misma foto que el frente. Sube la foto del otro lado del documento.'
+    ? tx("Parece la misma foto que el frente. Sube la foto del otro lado del documento.")
     : revision.reverso.aviso
 
   const regla = documentos?.regla(docType) ?? null
@@ -169,7 +170,7 @@ export default function PreCheckIn() {
       if (frente) await subirDocumentoPrecheckin(token, frente, 'frente')
       if (reverso) await subirDocumentoPrecheckin(token, reverso, 'reverso')
     } catch (e) {
-      setErrorFoto(porQueFallo(e, 'No se pudo guardar la foto del documento'))
+      setErrorFoto(porQueFallo(e, tx("No se pudo guardar la foto del documento")))
       setSubiendo(false)
       return
     }
@@ -196,44 +197,38 @@ export default function PreCheckIn() {
           </p>
         ) : null}
         <h1 className="font-display text-2xl font-extrabold leading-snug text-ink sm:text-[40px] sm:leading-tight">
-          Bienvenido{nombre ? ` ${nombre}` : ''}, este es el preregistro de
-          seguridad del edificio {estancia?.condominio}.
+          {tx("Bienvenido")}{nombre ? ` ${nombre}` : ''}{tx(", este es el preregistro de seguridad del edificio")}{" "}{estancia?.condominio}.
         </h1>
 
         {estancia?.anfitrion && (
           <p className="mt-3 text-base text-ink/70">
-            Te lo envió {estancia.anfitrion} tu anfitrión, para tu estadía en
-            la vivienda{' '}
-            {estancia.unidad}.
+            {tx`Te lo envió ${estancia.anfitrion} tu anfitrión, para tu estadía en la vivienda ${estancia.unidad}.`}
           </p>
         )}
 
         {!comenzado && (
           <>
             <div className="mt-4 rounded-2xl bg-brand/5 px-5 py-4 text-sm leading-relaxed text-ink/80 sm:mt-6">
-              <p className="font-semibold text-ink">Tienes dos opciones</p>
+              <p className="font-semibold text-ink">{tx("Tienes dos opciones")}</p>
               <ul className="mt-2 list-disc space-y-1 pl-5">
-                <li>Llenar tú los datos de todos los que vienen contigo.</li>
+                <li>{tx("Llenar tú los datos de todos los que vienen contigo.")}</li>
                 <li>
-                  O dejar que cada uno llene los suyos: le llega un correo con su
-                  enlace.
+                  {tx("O dejar que cada uno llene los suyos: le llega un correo con su enlace.")}
                 </li>
               </ul>
               <p className="mt-2">
-                En los dos casos, cada adulto acepta sus propios términos y
-                condiciones desde el enlace que le llega a su correo.
+                {tx("En los dos casos, cada adulto acepta sus propios términos y condiciones desde el enlace que le llega a su correo.")}
               </p>
             </div>
             <p className="mt-4 text-base leading-relaxed text-ink/70">
-              Para completar tu preregistro de seguridad, ten a la mano lo
-              siguiente:
+              {tx("Para completar tu preregistro de seguridad, ten a la mano lo siguiente:")}
             </p>
             <ul className="mt-3 space-y-2 text-base leading-relaxed text-ink/70">
               {[
-                'Los documentos de identidad de todos los huéspedes',
-                'Dirección de residencia',
-                'Correos electrónicos de contacto',
-                'Placas de los vehículos',
+                tx("Los documentos de identidad de todos los huéspedes"),
+                tx("Dirección de residencia"),
+                tx("Correos electrónicos de contacto"),
+                tx("Placas de los vehículos"),
               ].map((linea) => (
                 <li key={linea} className="flex items-start gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
@@ -242,7 +237,7 @@ export default function PreCheckIn() {
               ))}
               <li className="flex items-start gap-2 font-semibold text-ink">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                Esto solo te tomará unos 2 minutos por persona
+                {tx("Esto solo te tomará unos 2 minutos por persona")}
               </li>
             </ul>
 
@@ -252,7 +247,7 @@ export default function PreCheckIn() {
                 className="w-full max-w-md py-3.5"
                 onClick={() => setComenzado(true)}
               >
-                Comencemos
+                {tx("Comencemos")}
               </Button>
             </div>
           </>
@@ -261,7 +256,7 @@ export default function PreCheckIn() {
         {comenzado && (
           <>
             <div className="mt-6 flex items-center gap-3">
-              <span className="text-sm font-bold text-brand">Paso 1 de 3</span>
+              <span className="text-sm font-bold text-brand">{tx("Paso 1 de 3")}</span>
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-brand/20">
                 <div className="h-full w-1/3 rounded-full bg-brand" />
               </div>
@@ -272,9 +267,9 @@ export default function PreCheckIn() {
                 <p className="text-sm text-danger">{errorDocumentos}</p>
               ) : null}
               <Select
-                label="Tipo de documento"
+                label={tx("Tipo de documento")}
                 tone="soft"
-                placeholder="Elige"
+                placeholder={tx("Elige")}
                 options={documentos?.ofrecidos() ?? []}
                 value={docType ?? ''}
                 onChange={(e) => {
@@ -303,8 +298,8 @@ export default function PreCheckIn() {
                     conCamara
                     title={
                       tieneDosCaras(regla)
-                        ? 'Foto del frente del documento'
-                        : 'Foto del documento'
+                        ? tx("Foto del frente del documento")
+                        : tx("Foto del documento")
                     }
                     aviso={revision.frente.aviso}
                     onFileSelected={(f) => elegir('frente', f)}
@@ -315,19 +310,18 @@ export default function PreCheckIn() {
                       tone="soft"
                       accept={aceptaDocumento}
                       conCamara
-                      title="Foto del reverso del documento"
+                      title={tx("Foto del reverso del documento")}
                       aviso={avisoReverso}
                       onFileSelected={(f) => elegir('reverso', f)}
                     />
                   )}
                   {leyendoCodigo ? (
                     <p className="text-sm text-ink/70">
-                      Leyendo los datos de tu documento… Puede tardar unos segundos.
+                      {tx("Leyendo los datos de tu documento… Puede tardar unos segundos.")}
                     </p>
                   ) : leido ? (
                     <p className="rounded-xl bg-brand/5 px-4 py-3 text-sm leading-relaxed text-ink">
-                      ✓ Leímos los datos de tu documento: en el paso siguiente
-                      encontrarás tus datos ya escritos. Revísalos antes de seguir.
+                      {tx("✓ Leímos los datos de tu documento: en el paso siguiente encontrarás tus datos ya escritos. Revísalos antes de seguir.")}
                     </p>
                   ) : null}
                 </div>
@@ -335,13 +329,13 @@ export default function PreCheckIn() {
 
               {docType && faltanFotos && (
                 <p className="rounded-xl bg-gold/10 px-4 py-3 text-sm leading-relaxed text-ink">
-                  Sube las fotos de tu documento para continuar.
+                  {tx("Sube las fotos de tu documento para continuar.")}
                 </p>
               )}
 
               {errorFoto && (
                 <p className="text-center text-sm text-danger">
-                  {errorFoto} Inténtalo de nuevo.
+                  {tx`${errorFoto} Inténtalo de nuevo.`}
                 </p>
               )}
 
@@ -352,7 +346,7 @@ export default function PreCheckIn() {
                   disabled={!docType || faltanFotos || subiendo || leyendoCodigo}
                   onClick={() => void continuar()}
                 >
-                  {subiendo ? 'Guardando documento...' : 'Continuar'}
+                  {subiendo ? tx("Guardando documento...") : tx("Continuar")}
                 </Button>
               </div>
             </div>

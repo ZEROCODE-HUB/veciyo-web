@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import MainLayout from '../layouts/MainLayout'
 import Card from '../components/Card'
@@ -40,19 +41,18 @@ export default function AbrirApp() {
   return (
     <MainLayout header="default" bg="page" center>
       <Card className="mx-auto max-w-[520px] px-6 py-10 text-center sm:px-10">
-        <h1 className="text-xl font-bold text-ink">Abrir Veciyo</h1>
+        <h1 className="text-xl font-bold text-ink">{tx("Abrir Veciyo")}</h1>
         <p className="mt-3 text-sm text-ink/70">
-          Si ya tienes la app, se abre sola. Si no, descárgala desde la tienda de tu celular y
-          entra con el correo al que te llegó la invitación.
+          {tx("Si ya tienes la app, se abre sola. Si no, descárgala desde la tienda de tu celular y entra con el correo al que te llegó la invitación.")}
         </p>
         <button
           type="button"
           onClick={() => abrir(tienda)}
           className="mt-6 block w-full rounded-xl bg-brand px-4 py-3 text-center text-sm font-bold text-white transition-opacity hover:opacity-90"
         >
-          Abrir la app
+          {tx("Abrir la app")}
         </button>
-        <p className="mt-6 text-xs font-semibold text-ink/70">¿No la tienes? Descárgala</p>
+        <p className="mt-6 text-xs font-semibold text-ink/70">{tx("¿No la tienes? Descárgala")}</p>
         <div className="mt-2">
           <Tiendas />
         </div>

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useRef, useState } from 'react'
 import Checkbox from './Checkbox'
 import { reglamentoDeLaEstancia, type Reglamento } from '../lib/precheckin'
@@ -90,24 +91,23 @@ export default function ReglasDelEdificio({
   return (
     <div className="mt-6 border-t border-line pt-5">
       <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink/50">
-        Reglas del edificio
+        {tx("Reglas del edificio")}
       </p>
 
       {fallo ? (
         <p className="text-sm leading-relaxed text-ink/70">
-          No pudimos cargar las reglas del edificio. Inténtalo de nuevo en un
-          momento; si sigue igual, avisa a tu anfitrión.
+          {tx("No pudimos cargar las reglas del edificio. Inténtalo de nuevo en un momento; si sigue igual, avisa a tu anfitrión.")}
         </p>
       ) : (
         <>
           <p className="mb-3 text-sm text-ink/70">
-            {reglas?.titulo}. Léelas hasta el final para poder aceptarlas.
+            {reglas?.titulo}{tx(". Léelas hasta el final para poder aceptarlas.")}
           </p>
           <div
             ref={caja}
             tabIndex={0}
             role="region"
-            aria-label="Reglas del edificio para huéspedes"
+            aria-label={tx("Reglas del edificio para huéspedes")}
             onScroll={(e) => {
               const el = e.currentTarget
               if (el.scrollHeight - el.scrollTop <= el.clientHeight + 8) {
@@ -129,7 +129,7 @@ export default function ReglasDelEdificio({
           </div>
           <div className="mt-4">
             <Checkbox
-              label="He leído y acepto las reglas del edificio"
+              label={tx("He leído y acepto las reglas del edificio")}
               checked={aceptadas}
               disabled={!llegoAlFinal}
               onChange={(e) => onCambiar(e.target.checked)}
@@ -137,7 +137,7 @@ export default function ReglasDelEdificio({
           </div>
           {!llegoAlFinal && (
             <p className="mt-1.5 text-xs text-ink/50">
-              Desplázate hasta el final del texto para poder marcarla.
+              {tx("Desplázate hasta el final del texto para poder marcarla.")}
             </p>
           )}
         </>

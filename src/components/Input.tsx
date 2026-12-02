@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import type { InputHTMLAttributes } from 'react'
 import TextoDeEtiqueta from './TextoDeEtiqueta'
 import { useId, useState } from 'react'
@@ -82,7 +83,7 @@ export default function Input({
         <button
           type="button"
           onClick={() => setVerClave((v) => !v)}
-          aria-label={verClave ? 'Ocultar contraseña' : 'Ver contraseña'}
+          aria-label={verClave ? tx("Ocultar contraseña") : tx("Ver contraseña")}
           className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-muted hover:text-ink"
         >
           {verClave ? <EyeOffIcon className="h-5 w-5" /> : <EyeIcon className="h-5 w-5" />}

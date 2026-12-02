@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import BackgroundCarousel from '../components/BackgroundCarousel'
@@ -163,7 +164,7 @@ export default function Access() {
           <div className="flex flex-col items-center gap-4">
             <Loading size="lg" variant="white" />
             <p className="text-lg font-semibold text-white">
-              Buscando tu reserva…
+              {tx("Buscando tu reserva…")}
             </p>
           </div>
         ) : (
@@ -173,33 +174,30 @@ export default function Access() {
             {estado.tipo === 'inicio' && (
               <>
                 <h1 className="text-center font-display text-3xl font-extrabold text-ink sm:text-[34px]">
-                  Preregistro de Seguridad del Condominio{' '}
-                  {estado.datos.condominio}
+                  {tx`Preregistro de Seguridad del Condominio ${estado.datos.condominio}`}
                 </h1>
                 {/* Texto y tamaño de la responsable de producto (16/10/2026). */}
                 <p className="mx-auto mt-4 max-w-lg text-center text-lg font-semibold leading-relaxed text-ink sm:text-xl">
-                  En este condominio es requisito completar este pre registro de
-                  seguridad para aprobar el ingreso de los huéspedes de renta
-                  corta.
+                  {tx("En este condominio es requisito completar este pre registro de seguridad para aprobar el ingreso de los huéspedes de renta corta.")}
                 </p>
                 <div className="mt-8 rounded-xl border border-white/30 bg-white/40 px-4 py-5 text-left sm:px-6 shadow-lg backdrop-blur-md">
                   <div className="grid grid-cols-2 gap-x-6 gap-y-3">
                     {estado.huesped && (
                       <div className="col-span-2">
-                        <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Nombre del huésped</p>
+                        <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">{tx("Nombre del huésped")}</p>
                         <p className="text-sm font-bold text-ink">{estado.huesped}</p>
                       </div>
                     )}
                     <div className="col-span-2">
-                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Alojamiento</p>
+                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">{tx("Alojamiento")}</p>
                       <p className="text-sm font-bold text-ink">
-                        {estado.datos.condominio} · vivienda {estado.datos.unidad}
+                        {tx`${estado.datos.condominio} · vivienda ${estado.datos.unidad}`}
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Cantidad de huéspedes</p>
+                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">{tx("Cantidad de huéspedes")}</p>
                       <p className="text-sm font-bold text-ink">
-                        {estado.datos.huespedes_previstos ?? 'La indicas tú'}
+                        {estado.datos.huespedes_previstos ?? tx("La indicas tú")}
                         {/*
                           Entre paréntesis, el máximo: el del anfitrión y, si
                           no puso ninguno, el del edificio (16/10/2026).
@@ -212,24 +210,23 @@ export default function Access() {
                               el del edificio es aviso (KT 4.1.5;
                               Parametrización, 25/10/2026).
                             */}
-                            {' '}(máximo {maximoDeHuespedes(estado.datos)}
+                            {' '}{tx("(máximo")}{" "}{maximoDeHuespedes(estado.datos)}
                             {estado.datos.max_huespedes && estado.datos.max_huespedes > 0
                               ? ''
-                              : ' según el edificio'}
+                              : ` ${tx("según el edificio")}`}
                             )
                           </span>
                         )}
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Vehículos</p>
+                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">{tx("Vehículos")}</p>
                       <p className="text-sm font-bold text-ink">{estado.vehiculos}</p>
                     </div>
                     <div className="col-span-2">
-                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Fechas de la reserva</p>
+                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">{tx("Fechas de la reserva")}</p>
                       <p className="text-sm font-bold text-ink sm:whitespace-nowrap">
-                        Entrada: {formatearFecha(estado.datos.fecha_desde)}&emsp;&emsp;Salida:{' '}
-                        {formatearFecha(estado.datos.fecha_hasta)}
+                        {tx`Entrada: ${formatearFecha(estado.datos.fecha_desde)}  Salida: ${formatearFecha(estado.datos.fecha_hasta)}`}
                       </p>
                     </div>
                   </div>
@@ -239,27 +236,27 @@ export default function Access() {
             )}
             {estado.tipo === 'invalido' && (
               <Aviso
-                titulo="No encontramos esta reserva"
-                detalle="Puede que el enlace esté incompleto o que tu anfitrión haya generado uno nuevo. Pídeselo otra vez."
+                titulo={tx("No encontramos esta reserva")}
+                detalle={tx("Puede que el enlace esté incompleto o que tu anfitrión haya generado uno nuevo. Pídeselo otra vez.")}
               />
             )}
             {estado.tipo === 'vencido' && (
               <Aviso
-                titulo="Este enlace ya venció"
+                titulo={tx("Este enlace ya venció")}
                 /*
                   Desde el 26/10/2026 el preregistro se cierra unas horas
                   antes de la llegada (hueco 23), no con la estancia.
                 */
-                detalle="El preregistro se cierra unas horas antes de tu llegada. Si todavía te falta completarlo, escríbele a tu anfitrión: puede mandarte un enlace nuevo."
+                detalle={tx("El preregistro se cierra unas horas antes de tu llegada. Si todavía te falta completarlo, escríbele a tu anfitrión: puede mandarte un enlace nuevo.")}
               />
             )}
             {estado.tipo === 'completado' && estado.qr ? (
               <div className="text-center">
                 <Aviso
-                  titulo="Tu ingreso está aprobado"
-                  detalle={`${estado.datos.condominio}, vivienda ${estado.datos.unidad}${
+                  titulo={tx("Tu ingreso está aprobado")}
+                  detalle={tx`${estado.datos.condominio}, vivienda ${estado.datos.unidad}${
                     estado.datos.fecha_desde && estado.datos.fecha_hasta
-                      ? `, del ${formatearFecha(estado.datos.fecha_desde)} al ${formatearFecha(estado.datos.fecha_hasta)}`
+                      ? tx`, del ${formatearFecha(estado.datos.fecha_desde)} al ${formatearFecha(estado.datos.fecha_hasta)}`
                       : ''
                   }. Muestra tu QR en recepción al llegar y lleva tus documentos.`}
                 />
@@ -267,29 +264,29 @@ export default function Access() {
                   href={`/qr/${estado.qr}`}
                   className="mt-4 inline-block rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white"
                 >
-                  Ver mi QR de ingreso
+                  {tx("Ver mi QR de ingreso")}
                 </a>
               </div>
             ) : null}
             {estado.tipo === 'completado' && !estado.qr && (
               <Aviso
-                titulo="Tu preregistro ya está hecho"
-                detalle={`${estado.dias !== null ? `${textoDeLaCuentaAtras(estado.dias)}. ` : ''}Te esperamos en ${estado.datos.condominio}, vivienda ${estado.datos.unidad}. No hace falta que hagas nada más: al llegar, el personal de seguridad te recibe con esto ya listo.`}
+                titulo={tx("Tu preregistro ya está hecho")}
+                detalle={tx`${estado.dias !== null ? `${textoDeLaCuentaAtras(estado.dias)}. ` : ''}Te esperamos en ${estado.datos.condominio}, vivienda ${estado.datos.unidad}. No hace falta que hagas nada más: al llegar, el personal de seguridad te recibe con esto ya listo.`}
               />
             )}
             {estado.tipo === 'cancelada' && (
               <Aviso
-                titulo="Esta reserva fue cancelada"
-                detalle="Ya no hace falta el preregistro. Si crees que es un error, escríbele a tu anfitrión."
+                titulo={tx("Esta reserva fue cancelada")}
+                detalle={tx("Ya no hace falta el preregistro. Si crees que es un error, escríbele a tu anfitrión.")}
               />
             )}
             {estado.tipo === 'terminada' && (
               <Aviso
-                titulo="Esta reservación ya terminó"
+                titulo={tx("Esta reservación ya terminó")}
                 detalle={
                   estado.completado
-                    ? `Su registro quedó completo. Gracias por alojarte en ${estado.condominio}.`
-                    : `La estancia en ${estado.condominio} ya terminó, así que este preregistro ya no se puede completar.`
+                    ? tx`Su registro quedó completo. Gracias por alojarte en ${estado.condominio}.`
+                    : tx`La estancia en ${estado.condominio} ya terminó, así que este preregistro ya no se puede completar.`
                 }
               />
             )}

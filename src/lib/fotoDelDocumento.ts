@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import type { DecodeHintType } from '@zxing/library'
 import { datosDelCodigo, type DatosDelCodigo } from './codigoDelDocumento'
 
@@ -106,10 +107,10 @@ export const MISMA_FOTO = 6
 /** Qué decirle a la persona de su foto, o null si se ve bien. */
 export function avisoDeLaFoto(g: Grises): string | null {
   if (brillo(g) < BRILLO_MINIMO) {
-    return 'La foto se ve oscura: tómala otra vez con más luz para que se lean los datos.'
+    return tx("La foto se ve oscura: tómala otra vez con más luz para que se lean los datos.")
   }
   if (nitidez(g) < NITIDEZ_MINIMA) {
-    return 'La foto se ve movida o borrosa: tómala otra vez, quieta y de cerca, para que se lean los datos.'
+    return tx("La foto se ve movida o borrosa: tómala otra vez, quieta y de cerca, para que se lean los datos.")
   }
   return null
 }
@@ -146,7 +147,7 @@ function lienzo(img: HTMLImageElement, ladoMaximo: number, girar = false): HTMLC
   c.width = girar ? alto : ancho
   c.height = girar ? ancho : alto
   const ctx = c.getContext('2d')
-  if (!ctx) throw new Error('Este navegador no puede leer la foto')
+  if (!ctx) throw new Error(tx("Este navegador no puede leer la foto"))
   if (girar) {
     ctx.translate(alto, 0)
     ctx.rotate(Math.PI / 2)
@@ -157,7 +158,7 @@ function lienzo(img: HTMLImageElement, ladoMaximo: number, girar = false): HTMLC
 
 function enGrises(c: HTMLCanvasElement): Grises {
   const ctx = c.getContext('2d')
-  if (!ctx) throw new Error('Este navegador no puede leer la foto')
+  if (!ctx) throw new Error(tx("Este navegador no puede leer la foto"))
   const { data } = ctx.getImageData(0, 0, c.width, c.height)
   const pixeles = new Uint8ClampedArray(c.width * c.height)
   for (let i = 0, j = 0; i < data.length; i += 4, j++) {
@@ -252,7 +253,7 @@ function lienzoGirado(img: HTMLImageElement, ladoMaximo: number, grados: number)
   c.width = Math.round(base.width * coseno + base.height * seno)
   c.height = Math.round(base.width * seno + base.height * coseno)
   const ctx = c.getContext('2d')
-  if (!ctx) throw new Error('Este navegador no puede leer la foto')
+  if (!ctx) throw new Error(tx("Este navegador no puede leer la foto"))
   ctx.fillStyle = '#ffffff'
   ctx.fillRect(0, 0, c.width, c.height)
   ctx.translate(c.width / 2, c.height / 2)

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate, Navigate } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
@@ -205,7 +206,7 @@ export default function Companions() {
         setMenoresEsperados(estancia?.menores_previstos ?? 0)
         setLlegada(estancia?.fecha_desde ?? null)
       })
-      .catch(() => setError('No pudimos cargar la lista'))
+      .catch(() => setError(tx("No pudimos cargar la lista")))
       .finally(() => setCargando(false))
     // Aparte: si esto falla, la lista se sigue pudiendo usar.
     incapacidadesDelPrecheckin(token)
@@ -277,7 +278,7 @@ export default function Companions() {
       const nuevo = await confirmarCuantosVienen(token, personas)
       setCupo((antes) => ({ ...antes, tope: nuevo }))
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos actualizar cuántos vienen'))
+      setError(porQueFallo(e, tx("No pudimos actualizar cuántos vienen")))
     } finally {
       setConfirmandoCuantos(false)
     }
@@ -375,7 +376,7 @@ export default function Companions() {
       if (nueva && quiereEnlace) void mandarEnlace(nueva)
       if (nueva && quiereDeclarar) setDeclarandoPor(nueva)
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos añadirlo'))
+      setError(porQueFallo(e, tx("No pudimos añadirlo")))
     } finally {
       setGuardando(false)
     }
@@ -399,7 +400,7 @@ export default function Companions() {
       }))
       setLista(await listarAcompanantes(token))
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos generar su enlace'))
+      setError(porQueFallo(e, tx("No pudimos generar su enlace")))
     }
   }
 
@@ -411,7 +412,7 @@ export default function Companions() {
       await subirAutorizacionMenor(token, persona.id, archivo)
       setLista(await listarAcompanantes(token))
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos guardar la autorización'))
+      setError(porQueFallo(e, tx("No pudimos guardar la autorización")))
     } finally {
       setSubiendo(null)
     }
@@ -424,7 +425,7 @@ export default function Companions() {
     try {
       await subirAutorizacionMenor(token, persona.id, archivo, true)
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos guardar el documento'))
+      setError(porQueFallo(e, tx("No pudimos guardar el documento")))
     } finally {
       setSubiendo(null)
     }
@@ -449,7 +450,7 @@ export default function Companions() {
       await subirDocumentoPrecheckin(token, archivo, 'frente', persona.id)
       setLista(await listarAcompanantes(token))
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos guardar el documento'))
+      setError(porQueFallo(e, tx("No pudimos guardar el documento")))
     } finally {
       setSubiendo(null)
     }
@@ -470,7 +471,7 @@ export default function Companions() {
       await retirarIncapacidad(token, persona.id)
       await refrescar()
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos retirar la declaración'))
+      setError(porQueFallo(e, tx("No pudimos retirar la declaración")))
     }
   }
 
@@ -480,7 +481,7 @@ export default function Companions() {
       await quitarAcompanante(token, id)
       setLista(await listarAcompanantes(token))
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos quitarlo'))
+      setError(porQueFallo(e, tx("No pudimos quitarlo")))
     }
   }
 
@@ -500,7 +501,7 @@ export default function Companions() {
       const huespedes = [
         {
           nombre:
-            `${titular?.nombre ?? nombreDelTitular} ${titular?.apellidos ?? ''}`.trim() || 'Tú',
+            `${titular?.nombre ?? nombreDelTitular} ${titular?.apellidos ?? ''}`.trim() || tx("Tú"),
           identificacion: titular?.documento ?? '',
           principal: true,
           documentoSubido: Boolean(titular?.tieneDocumento),
@@ -517,7 +518,7 @@ export default function Companions() {
       ]
       navigate('/validation', { state: { acceso, huespedes } })
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos cerrar el registro'))
+      setError(porQueFallo(e, tx("No pudimos cerrar el registro")))
       setCerrando(false)
     }
   }
@@ -554,19 +555,17 @@ export default function Companions() {
     <MainLayout header="default" bg="soft">
       <div className="mx-auto max-w-[820px] px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
-          <span className="text-sm font-bold text-brand">Paso 3 de 3</span>
+          <span className="text-sm font-bold text-brand">{tx("Paso 3 de 3")}</span>
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-brand/20">
             <div className="h-full w-full rounded-full bg-brand" />
           </div>
         </div>
 
         <h1 className="mt-4 font-display text-3xl font-extrabold text-ink sm:text-[34px]">
-          Registro de acompañantes
+          {tx("Registro de acompañantes")}
         </h1>
         <p className="mt-2 text-base text-ink/60">
-          Los términos y condiciones de este pre registro de seguridad deben
-          ser aceptados por cada miembro de la reservación. Al incluir sus
-          correos, recibirán el instructivo para completar su registro.
+          {tx("Los términos y condiciones de este pre registro de seguridad deben ser aceptados por cada miembro de la reservación. Al incluir sus correos, recibirán el instructivo para completar su registro.")}
         </p>
 
         {/*
@@ -575,8 +574,7 @@ export default function Companions() {
         */}
         {cupo.tope !== null && (
           <p className="mt-2 text-sm text-ink/60">
-            {personas} de {cupo.tope} personas
-            {cupo.esDeLaReserva ? ' que reservó el anfitrión' : ' que admite el alojamiento'}
+            {tx`${personas} de ${cupo.tope} personas${cupo.esDeLaReserva ? ` ${tx("que reservó el anfitrión")}` : ` ${tx("que admite el alojamiento")}`}`}
           </p>
         )}
         {/*
@@ -585,11 +583,9 @@ export default function Companions() {
         */}
         {menoresEsperados > 0 && menoresEsperados !== menoresPuestos && (
           <p className="mt-1 text-xs text-ink/50">
-            El anfitrión indicó que{' '}
-            {menoresEsperados === 1
-              ? 'una de ellas es menor de edad'
-              : `${menoresEsperados} son menores de edad`}
-            {menoresPuestos > 0 ? ` (llevas ${menoresPuestos})` : ''}.
+            {tx`El anfitrión indicó que ${menoresEsperados === 1
+              ? tx("una de ellas es menor de edad")
+              : tx`${menoresEsperados} son menores de edad`}${menoresPuestos > 0 ? tx` (llevas ${menoresPuestos})` : ''}.`}
           </p>
         )}
 
@@ -602,19 +598,19 @@ export default function Companions() {
             {/* Huésped principal */}
             <Card className="mt-6 px-6 py-7 sm:px-10 sm:py-8">
               <p className="text-xs font-semibold uppercase tracking-wide text-ink/60">
-                Huésped principal
+                {tx("Huésped principal")}
               </p>
               <h3 className="mt-1.5 text-lg font-bold text-ink">
-                {`${titular?.nombre ?? nombreDelTitular} ${titular?.apellidos ?? ''}`.trim() || 'Tú'}
+                {`${titular?.nombre ?? nombreDelTitular} ${titular?.apellidos ?? ''}`.trim() || tx("Tú")}
               </h3>
               {etiquetaDocTitular && (
                 <p className="mt-1 text-sm font-semibold text-ink/70">
-                  Tipo de documento: <span className="text-ink">{etiquetaDocTitular}</span>
+                  {tx("Tipo de documento:")}{" "}<span className="text-ink">{etiquetaDocTitular}</span>
                 </p>
               )}
               {titular?.documento && (
                 <p className="mt-1 text-sm font-semibold text-ink/70">
-                  Identificación: <span className="text-ink">{titular.documento}</span>
+                  {tx("Identificación:")}{" "}<span className="text-ink">{titular.documento}</span>
                 </p>
               )}
             </Card>
@@ -668,14 +664,14 @@ export default function Companions() {
             {quedanPlazas && !altaAbierta ? (
               <div className="mt-6 flex justify-center">
                 <Button type="button" variant="ghost" onClick={() => setAltaAbierta(true)}>
-                  + Agregar acompañante
+                  {tx("+ Agregar acompañante")}
                 </Button>
               </div>
             ) : quedanPlazas ? (
               <Card className="mt-6 px-6 py-7 sm:px-10 sm:py-8">
                 {/* El titular es la persona 1: el primer acompañante es el 2. */}
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-lg font-bold text-ink">Acompañante {lista.length + 2}</h3>
+                  <h3 className="text-lg font-bold text-ink">{tx`Acompañante ${lista.length + 2}`}</h3>
                   <button
                     type="button"
                     className="text-sm font-semibold text-danger"
@@ -685,13 +681,13 @@ export default function Companions() {
                       setAltaAbierta(false)
                     }}
                   >
-                    Quitar
+                    {tx("Quitar")}
                   </button>
                 </div>
 
                 <div className="mt-5 space-y-4 rounded-xl border border-line px-5 py-4">
                   <Interruptor
-                    label="Es menor de edad"
+                    label={tx("Es menor de edad")}
                     checked={marcadoMenor}
                     onChange={(v) => {
                       setMarcadoMenor(v)
@@ -700,7 +696,7 @@ export default function Companions() {
                   />
                   {!esMenor && (
                     <Interruptor
-                      label="Completará sus datos y aceptará sus términos por sí mismo"
+                      label={tx("Completará sus datos y aceptará sus términos por sí mismo")}
                       checked={porSiMismo}
                       onChange={setPorSiMismo}
                     />
@@ -711,9 +707,7 @@ export default function Companions() {
                   {soloCorreo && (
                     <div className="rounded-xl bg-brand/5 px-5 py-4">
                       <p className="text-sm leading-relaxed text-ink/80">
-                        Le enviamos un correo con su enlace para que ponga sus
-                        datos, suba su documento y acepte sus propios términos.
-                        Solo necesitamos su correo.
+                        {tx("Le enviamos un correo con su enlace para que ponga sus datos, suba su documento y acepte sus propios términos. Solo necesitamos su correo.")}
                       </p>
                     </div>
                   )}
@@ -721,18 +715,18 @@ export default function Companions() {
                   {soloCorreo ? null : (
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <Input
-                        label="Nombres"
+                        label={tx("Nombres")}
                         autoCapitalize="words"
                         tone="soft"
-                        placeholder="Como figura en el documento"
+                        placeholder={tx("Como figura en el documento")}
                         value={nombre}
                         onChange={(e) => setNombre(soloNombre(e.target.value))}
                       />
                       <Input
-                        label="Apellidos"
+                        label={tx("Apellidos")}
                         autoCapitalize="words"
                         tone="soft"
-                        placeholder="Como figuran en el documento"
+                        placeholder={tx("Como figuran en el documento")}
                         value={apellidos}
                         onChange={(e) => setApellidos(soloNombre(e.target.value))}
                       />
@@ -741,10 +735,10 @@ export default function Companions() {
 
                   {soloCorreo ? (
                     <Input
-                      label="Correo electrónico del acompañante"
+                      label={tx("Correo electrónico del acompañante")}
                       type="email"
                       tone="soft"
-                      placeholder="correo@ejemplo.com"
+                      placeholder={tx("correo@ejemplo.com")}
                       value={correo}
                       error={errorDeCorreo(correo)}
                       onChange={(e) => setCorreo(e.target.value)}
@@ -753,7 +747,7 @@ export default function Companions() {
                     <>
                       {/* Si es menor lo dice su fecha, como en la base. */}
                       <Input
-                        label={esMenor ? 'Fecha de nacimiento *' : 'Fecha de nacimiento'}
+                        label={esMenor ? tx("Fecha de nacimiento *") : tx("Fecha de nacimiento")}
                         type="date"
                         tone="soft"
                         max={hoyEnIso()}
@@ -763,35 +757,31 @@ export default function Companions() {
 
                       {fechaDeAdulto && (
                         <p className="text-xs font-semibold text-danger">
-                          Con esa fecha llega siendo mayor de edad. Revisa la
-                          fecha, o apaga «Es menor de edad».
+                          {tx("Con esa fecha llega siendo mayor de edad. Revisa la fecha, o apaga «Es menor de edad».")}
                         </p>
                       )}
                       {esMenor && (
                         <BloqueTutela>
                           <p className="text-xs text-ink/70">
-                            Es <strong>menor de edad</strong> el
-                            día de llegada. Di quién responde por el menor; si
-                            no es su padre ni su madre, sube la carta de
-                            potestad o tutela.
+                            {tx("Es")}{" "}<strong>{tx("menor de edad")}</strong>{" "}{tx("el día de llegada. Di quién responde por el menor; si no es su padre ni su madre, sube la carta de potestad o tutela.")}
                           </p>
                           <Select
-                            label="Adulto responsable por el menor *"
+                            label={tx("Adulto responsable por el menor *")}
                             tone="soft"
-                            placeholder="Elige a un adulto de esta reserva"
+                            placeholder={tx("Elige a un adulto de esta reserva")}
                             options={adultos.map((a) => ({
                               value: a.id,
                               label:
                                 `${a.nombre} ${a.apellidos ?? ''}`.trim() +
-                                (a.es_titular ? ' (tú)' : ''),
+                                (a.es_titular ? ` ${tx("(tú)")}` : ''),
                             }))}
                             value={responsableId}
                             onChange={(e) => setResponsableId(e.target.value)}
                           />
                           <Select
-                            label="Parentesco *"
+                            label={tx("Parentesco *")}
                             tone="soft"
-                            placeholder="Elige"
+                            placeholder={tx("Elige")}
                             options={parentescos.opciones}
                             value={parentesco}
                             onChange={(e) => setParentesco(e.target.value as Parentesco | '')}
@@ -801,15 +791,15 @@ export default function Companions() {
                               <FileUploader
                                 key={`autorizacion-${altaN}`}
                                 tone="soft"
-                                title="Carta de potestad / tutela notarial"
-                                hint="Foto o PDF."
+                                title={tx("Carta de potestad / tutela notarial")}
+                                hint={tx("Foto o PDF.")}
                                 accept={aceptaAutorizacion}
                                 onFileSelected={setAutorizacion}
                               />
                               {autorizacion &&
                                 adicionales.map((_, di) => (
                                   <p key={di} className="text-xs font-semibold text-success">
-                                    Documento adicional {di + 1} listo para subir
+                                    {tx`Documento adicional ${di + 1} listo para subir`}
                                   </p>
                                 ))}
                               {autorizacion && (
@@ -817,8 +807,8 @@ export default function Companions() {
                                   key={`adicional-${altaN}-${adicionales.length}`}
                                   tone="soft"
                                   compact
-                                  title={`Documento adicional ${adicionales.length + 1}`}
-                                  hint="Si la tutela viene en varias hojas. Foto o PDF."
+                                  title={tx`Documento adicional ${adicionales.length + 1}`}
+                                  hint={tx("Si la tutela viene en varias hojas. Foto o PDF.")}
                                   accept={aceptaAutorizacion}
                                   onFileSelected={(f) => setAdicionales((antes) => [...antes, f])}
                                 />
@@ -830,9 +820,9 @@ export default function Companions() {
 
                       {/* El documento se pide a todos, también a un menor. */}
                       <Select
-                        label={esMenor ? 'Tipo de documento *' : 'Tipo de documento'}
+                        label={esMenor ? tx("Tipo de documento *") : tx("Tipo de documento")}
                         tone="soft"
-                        placeholder="Elige"
+                        placeholder={tx("Elige")}
                         // A un menor, los de un menor en este país.
                         options={documentos?.ofrecidos(esMenor ? 'menores' : 'adultos') ?? []}
                         value={tipoDoc}
@@ -845,7 +835,7 @@ export default function Companions() {
                             conCamara
                             key={`frente-${altaN}`}
                             tone="soft"
-                            title={tieneDosCaras(reglaDelAlta) ? 'Foto del frente' : 'Foto del documento'}
+                            title={tieneDosCaras(reglaDelAlta) ? tx("Foto del frente") : tx("Foto del documento")}
                             accept={aceptaDocumento}
                             onFileSelected={setFotoDocumento}
                           />
@@ -855,7 +845,7 @@ export default function Companions() {
                               conCamara
                               key={`reverso-${altaN}`}
                               tone="soft"
-                              title="Foto del reverso"
+                              title={tx("Foto del reverso")}
                               accept={aceptaDocumento}
                               onFileSelected={setFotoReverso}
                             />
@@ -863,16 +853,16 @@ export default function Companions() {
                         </div>
                       )}
                       <Input
-                        label={esMenor ? 'Número de identificación *' : 'Número de identificación'}
+                        label={esMenor ? tx("Número de identificación *") : tx("Número de identificación")}
                         tone="soft"
-                        placeholder="Tal como aparece en el documento"
+                        placeholder={tx("Tal como aparece en el documento")}
                         value={documento}
                         error={errorDeDocumento(reglaDelAlta, documento)}
                         onChange={(e) => setDocumento(e.target.value)}
                       />
                       {!esMenor && pideFechaExpedicion(reglaDelAlta) ? (
                         <Input
-                          label="Fecha de expedición del documento"
+                          label={tx("Fecha de expedición del documento")}
                           type="date"
                           tone="soft"
                           max={hoyEnIso()}
@@ -885,18 +875,18 @@ export default function Companions() {
                       {!esMenor && (
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                           <Input
-                            label="Teléfono"
+                            label={tx("Teléfono")}
                             type="tel"
                             tone="soft"
-                            placeholder="Escribe el teléfono"
+                            placeholder={tx("Escribe el teléfono")}
                             value={telefono}
                             onChange={(e) => setTelefono(e.target.value)}
                           />
                           <Input
-                            label={noPuedeAceptar ? 'Correo electrónico (opcional)' : 'Correo electrónico'}
+                            label={noPuedeAceptar ? tx("Correo electrónico (opcional)") : tx("Correo electrónico")}
                             type="email"
                             tone="soft"
-                            placeholder="correo@ejemplo.com"
+                            placeholder={tx("correo@ejemplo.com")}
                             value={correo}
                             error={errorDeCorreo(correo)}
                             onChange={(e) => setCorreo(e.target.value)}
@@ -907,15 +897,13 @@ export default function Companions() {
                       {!esMenor && (
                         <div className="border-t border-line pt-4">
                           <Interruptor
-                            label="No está en capacidad de aceptar por su cuenta los Términos y Condiciones"
+                            label={tx("No está en capacidad de aceptar por su cuenta los Términos y Condiciones")}
                             checked={noPuedeAceptar}
                             onChange={setNoPuedeAceptar}
                           />
                           {noPuedeAceptar && (
                             <p className="mt-2 text-xs text-ink/60">
-                              Al completar el registro te pedimos el motivo y tu
-                              firma: aceptas los términos en su nombre y asumes
-                              la responsabilidad.
+                              {tx("Al completar el registro te pedimos el motivo y tu firma: aceptas los términos en su nombre y asumes la responsabilidad.")}
                             </p>
                           )}
                         </div>
@@ -926,22 +914,20 @@ export default function Companions() {
                   <div className="flex justify-end pt-2">
                     <Button type="button" disabled={!puedeAnadir} onClick={anadir}>
                       {guardando
-                        ? 'Guardando…'
+                        ? tx("Guardando…")
                         : soloCorreo
-                          ? 'Enviar correo electrónico'
-                          : 'Guardar acompañante'}
+                          ? tx("Enviar correo electrónico")
+                          : tx("Guardar acompañante")}
                     </Button>
                   </div>
                   {!esMenor && !porSiMismo && documento.trim() === '' && (
                     <p className="text-right text-xs text-ink/60">
-                      Sin su documento también se puede añadir: se lo vas a
-                      pedir con su enlace. Hace falta antes de terminar.
+                      {tx("Sin su documento también se puede añadir: se lo vas a pedir con su enlace. Hace falta antes de terminar.")}
                     </p>
                   )}
                   {esMenor && !puedeAnadir && !guardando && (
                     <p className="text-right text-xs text-ink/60">
-                      Falta su fecha de nacimiento, quién responde por el menor
-                      y su parentesco.
+                      {tx("Falta su fecha de nacimiento, quién responde por el menor y su parentesco.")}
                     </p>
                   )}
                 </div>
@@ -953,12 +939,12 @@ export default function Companions() {
               */
               <div className="mt-6 rounded-2xl border border-line bg-surface-soft p-5 text-center">
                 <p className="text-sm font-semibold text-ink">
-                  Ya están todas las personas de la reserva
+                  {tx("Ya están todas las personas de la reserva")}
                 </p>
                 <p className="mt-1 text-xs text-ink/60">
                   {cupo.esDeLaReserva
-                    ? 'Si viene alguien más, pídeselo al anfitrión: es quien amplía la reserva.'
-                    : 'El alojamiento no admite más personas.'}
+                    ? tx("Si viene alguien más, pídeselo al anfitrión: es quien amplía la reserva.")
+                    : tx("El alojamiento no admite más personas.")}
                 </p>
               </div>
             )}
@@ -976,10 +962,10 @@ export default function Companions() {
             {cupo.esDeLaReserva && cupo.tope !== null && personas < cupo.tope && (
               <div className="mt-8 rounded-2xl border border-gold/40 bg-gold/10 px-5 py-4">
                 <p className="text-sm font-semibold text-ink">
-                  ¿Al final vienen {personas} y no {cupo.tope}?
+                  {tx`¿Al final vienen ${personas} y no ${cupo.tope}?`}
                 </p>
                 <p className="mt-1 text-xs text-ink/70">
-                  Confírmalo y actualizamos la reserva. Tu anfitrión recibe un aviso.
+                  {tx("Confírmalo y actualizamos la reserva. Tu anfitrión recibe un aviso.")}
                 </p>
                 <Button
                   type="button"
@@ -989,8 +975,8 @@ export default function Companions() {
                   onClick={confirmarMenos}
                 >
                   {confirmandoCuantos
-                    ? 'Confirmando…'
-                    : `Confirmar que solo ${personas === 1 ? 'vengo yo' : `somos ${personas}`}`}
+                    ? tx("Confirmando…")
+                    : tx`Confirmar que solo ${personas === 1 ? tx("vengo yo") : `somos ${personas}`}`}
                 </Button>
               </div>
             )}
@@ -1002,18 +988,18 @@ export default function Companions() {
                 disabled={cerrando || pendienteDeEnviar}
                 onClick={finalizar}
               >
-                {cerrando ? 'Enviando…' : 'Enviar información'}
+                {cerrando ? tx("Enviando…") : tx("Enviar información")}
               </Button>
               {pendienteDeEnviar && !cerrando && (
                 <p className="mt-3 text-center text-xs font-semibold text-ink/70">
                   {altaAbierta
-                    ? 'Guarda o quita el acompañante que estás agregando para poder enviar.'
-                    : 'Falta que tus acompañantes completen sus datos y acepten sus términos.'}
+                    ? tx("Guarda o quita el acompañante que estás agregando para poder enviar.")
+                    : tx("Falta que tus acompañantes completen sus datos y acepten sus términos.")}
                 </p>
               )}
               {/* Cerrado el preregistro, la lista deja de tocarse desde aquí. */}
               <p className="mt-3 text-center text-xs text-ink/60">
-                Al enviar ya no vas a poder cambiar esta lista desde aquí.
+                {tx("Al enviar ya no vas a poder cambiar esta lista desde aquí.")}
               </p>
             </div>
           </>

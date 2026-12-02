@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run motivos && npm test && tsc -b && vite build",
+    "build": "npm run motivos && npm run idiomas && npm test && tsc -b && vite build",
     "preview": "vite preview",
     "motivos": "node scripts/buscar-errores-tragados.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "idiomas": "node scripts/idiomas.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.0",

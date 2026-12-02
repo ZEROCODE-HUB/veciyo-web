@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import Input from './Input'
 import Select from './Select'
@@ -13,9 +14,9 @@ import {
 import { soloNombre } from '../lib/ficha'
 
 const TIPOS: { value: TipoMascota; label: string }[] = [
-  { value: 'perro', label: 'Perro' },
-  { value: 'gato', label: 'Gato' },
-  { value: 'otra', label: 'Otra' },
+  { value: 'perro', label: tx("Perro") },
+  { value: 'gato', label: tx("Gato") },
+  { value: 'otra', label: tx("Otra") },
 ]
 
 /**
@@ -39,7 +40,7 @@ export default function MascotasDeLaEstancia({ token }: { token: string }) {
         setTrae(r.traeMascota)
         setLista(r.mascotas)
       })
-      .catch((e) => vigente && setError(porQueFallo(e, 'No pudimos cargar las mascotas')))
+      .catch((e) => vigente && setError(porQueFallo(e, tx("No pudimos cargar las mascotas"))))
     return () => {
       vigente = false
     }
@@ -57,7 +58,7 @@ export default function MascotasDeLaEstancia({ token }: { token: string }) {
       setTipo('')
       setNombre('')
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos guardar la mascota'))
+      setError(porQueFallo(e, tx("No pudimos guardar la mascota")))
     } finally {
       setGuardando(false)
     }
@@ -69,16 +70,15 @@ export default function MascotasDeLaEstancia({ token }: { token: string }) {
       await quitarMascota(token, id)
       setLista((antes) => antes.filter((m) => m.id !== id))
     } catch (e) {
-      setError(porQueFallo(e, 'No pudimos quitar la mascota'))
+      setError(porQueFallo(e, tx("No pudimos quitar la mascota")))
     }
   }
 
   return (
     <div className="mt-6">
-      <p className="text-xs font-semibold uppercase tracking-wider text-ink/50">Mascotas</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-ink/50">{tx("Mascotas")}</p>
       <p className="mt-1 text-sm text-ink/70">
-        Tu anfitrión indicó que viajas con mascota. Regístrala para que la
-        portería lo sepa.
+        {tx("Tu anfitrión indicó que viajas con mascota. Regístrala para que la portería lo sepa.")}
       </p>
       {lista.length > 0 && (
         <ul className="mt-3 space-y-2">
@@ -98,7 +98,7 @@ export default function MascotasDeLaEstancia({ token }: { token: string }) {
                 onClick={() => void quitar(m.id)}
                 className="text-xs font-semibold text-danger"
               >
-                Quitar
+                {tx("Quitar")}
               </button>
             </li>
           ))}
@@ -106,24 +106,24 @@ export default function MascotasDeLaEstancia({ token }: { token: string }) {
       )}
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Select
-          label="Tipo"
+          label={tx("Tipo")}
           tone="soft"
-          placeholder="Elige"
+          placeholder={tx("Elige")}
           options={TIPOS}
           value={tipo}
           onChange={(e) => setTipo(e.target.value as TipoMascota | '')}
         />
         <Input
-          label="Nombre"
+          label={tx("Nombre")}
           tone="soft"
-          placeholder="Ej.: Firulais"
+          placeholder={tx("Ej.: Firulais")}
           value={nombre}
           onChange={(e) => setNombre(soloNombre(e.target.value))}
         />
       </div>
       <div className="mt-3 flex justify-end">
         <Button type="button" disabled={!tipo || !nombre.trim() || guardando} onClick={anadir}>
-          {guardando ? 'Guardando…' : 'Añadir mascota'}
+          {guardando ? tx("Guardando…") : tx("Añadir mascota")}
         </Button>
       </div>
       {error && <p className="mt-2 text-sm text-danger">{error}</p>}

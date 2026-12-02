@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import type { Documentos, ReglaDeDocumento } from './documentos'
 import type { Parametros } from './parametros'
 
@@ -52,15 +53,15 @@ export function errorDeDocumento(
     largoMaximo: 20,
   }
   if (soloCifras) {
-    if (!/^[0-9]+$/.test(limpio)) return 'Ese documento lleva solo números.'
+    if (!/^[0-9]+$/.test(limpio)) return tx("Ese documento lleva solo números.")
     if (limpio.length < largoMinimo || limpio.length > largoMaximo) {
-      return `Revisa el número: tiene que tener entre ${largoMinimo} y ${largoMaximo} cifras.`
+      return tx`Revisa el número: tiene que tener entre ${largoMinimo} y ${largoMaximo} cifras.`
     }
     return ''
   }
-  if (!/^[A-Z0-9]+$/.test(limpio)) return 'Solo letras y números, sin símbolos.'
+  if (!/^[A-Z0-9]+$/.test(limpio)) return tx("Solo letras y números, sin símbolos.")
   if (limpio.length < largoMinimo || limpio.length > largoMaximo) {
-    return `Revisa el número: tiene que tener entre ${largoMinimo} y ${largoMaximo} caracteres.`
+    return tx`Revisa el número: tiene que tener entre ${largoMinimo} y ${largoMaximo} caracteres.`
   }
   return ''
 }
@@ -70,7 +71,7 @@ export function errorDeCorreo(correo: string): string {
   if (limpio === '') return ''
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(limpio)
     ? ''
-    : 'Ese correo no parece válido.'
+    : tx("Ese correo no parece válido.")
 }
 
 /**
@@ -103,7 +104,7 @@ export function errorDeTelefono(
   const { telefonoMinimo: min, telefonoMaximo: max } = limites
   return cifras.length >= min && cifras.length <= max
     ? ''
-    : `Revisa el teléfono: tiene que tener entre ${min} y ${max} cifras.`
+    : tx`Revisa el teléfono: tiene que tener entre ${min} y ${max} cifras.`
 }
 
 /** Un año anterior al mínimo es un año mal tecleado: nadie vivo nació entonces. */
@@ -113,7 +114,7 @@ export function errorDeNacimientoImposible(
 ): string {
   if (!fecha) return ''
   return Number(fecha.slice(0, 4)) < limites.anioNacimientoMinimo
-    ? 'Revisa el año de nacimiento.'
+    ? tx("Revisa el año de nacimiento.")
     : ''
 }
 
@@ -123,7 +124,7 @@ export function errorDeCosto(costo: string): string {
   if (costo.trim() === '') return ''
   return /^[0-9]+([.,][0-9]{1,2})?$/.test(sinAdornos(costo))
     ? ''
-    : 'Escribe solo el número, sin letras.'
+    : tx("Escribe solo el número, sin letras.")
 }
 
 /** El costo como número, o `undefined` si no hay o no se entiende. */
@@ -151,9 +152,9 @@ export function errorDeFechaExpedicion(
   hoy: string,
 ): string {
   if (!fecha) return ''
-  if (fecha > hoy) return 'La fecha de expedición no puede ser futura.'
+  if (fecha > hoy) return tx("La fecha de expedición no puede ser futura.")
   if (fechaNacimiento && fecha < fechaNacimiento) {
-    return 'Esa fecha es anterior a tu nacimiento. Revísala.'
+    return tx("Esa fecha es anterior a tu nacimiento. Revísala.")
   }
   return ''
 }
@@ -216,17 +217,17 @@ export type CamposObligatorios = ReadonlyMap<string, ReglaDelCampo>
  * donde está escrito.
  */
 export const CAMPOS_OBLIGATORIOS_DE_RESPALDO: Readonly<Record<CampoDeLaFicha, ReglaDelCampo>> = {
-  nombre: { etiqueta: 'tus nombres', titular: true, acompanante: true },
-  apellidos: { etiqueta: 'tus apellidos', titular: true, acompanante: true },
-  tipo_documento: { etiqueta: 'el tipo de documento', titular: true, acompanante: true },
-  documento: { etiqueta: 'el número de identificación', titular: true, acompanante: true },
-  correo: { etiqueta: 'un correo válido', titular: true, acompanante: false },
-  fecha_nacimiento: { etiqueta: 'la fecha de nacimiento', titular: true, acompanante: true },
-  fecha_expedicion: { etiqueta: 'la fecha de expedición del documento', titular: true, acompanante: true },
-  nacionalidad: { etiqueta: 'la nacionalidad', titular: true, acompanante: true },
-  ciudad_residencia: { etiqueta: 'la ciudad donde vives', titular: true, acompanante: false },
-  ciudad_procedencia: { etiqueta: 'la ciudad desde la que viajas', titular: true, acompanante: false },
-  costo: { etiqueta: 'lo que pagaste por la estancia', titular: true, acompanante: false },
+  nombre: { etiqueta: tx("tus nombres"), titular: true, acompanante: true },
+  apellidos: { etiqueta: tx("tus apellidos"), titular: true, acompanante: true },
+  tipo_documento: { etiqueta: tx("el tipo de documento"), titular: true, acompanante: true },
+  documento: { etiqueta: tx("el número de identificación"), titular: true, acompanante: true },
+  correo: { etiqueta: tx("un correo válido"), titular: true, acompanante: false },
+  fecha_nacimiento: { etiqueta: tx("la fecha de nacimiento"), titular: true, acompanante: true },
+  fecha_expedicion: { etiqueta: tx("la fecha de expedición del documento"), titular: true, acompanante: true },
+  nacionalidad: { etiqueta: tx("la nacionalidad"), titular: true, acompanante: true },
+  ciudad_residencia: { etiqueta: tx("la ciudad donde vives"), titular: true, acompanante: false },
+  ciudad_procedencia: { etiqueta: tx("la ciudad desde la que viajas"), titular: true, acompanante: false },
+  costo: { etiqueta: tx("lo que pagaste por la estancia"), titular: true, acompanante: false },
 }
 
 /** Una fila de `catalogo_opcion` tal como llega. */

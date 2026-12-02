@@ -1,3 +1,4 @@
+import { tr } from "@/lib/idioma";
 /**
  * Por qué falló algo, en palabras que se le puedan enseñar a quien lo sufre.
  *
@@ -23,10 +24,11 @@
  * Lo comprueba `npm run motivos`, con la marca en cero.
  */
 export function porQueFallo(error: unknown, porDefecto: string): string {
-  if (typeof error === 'string' && error.trim() !== '') return error
+  // Lo que dice la base, en el idioma de la web si está en el catálogo (01/12/2026).
+  if (typeof error === 'string' && error.trim() !== '') return tr(error)
 
   const texto = (error as { message?: unknown } | null)?.message
-  if (typeof texto === 'string' && texto.trim() !== '') return texto
+  if (typeof texto === 'string' && texto.trim() !== '') return tr(texto)
 
   return porDefecto
 }

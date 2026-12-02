@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
@@ -76,13 +77,13 @@ export default function PasswordReset() {
 
     if (minimo === null) return
     if (clave.length < minimo) {
-      setError(`La contraseña tiene que tener al menos ${minimo} caracteres.`)
+      setError(tx`La contraseña tiene que tener al menos ${minimo} caracteres.`)
       return
     }
     if (clave !== repetida) {
       // Se comprueba antes de mandar nada: equivocarse al repetirla es lo más
       // común, y no hace falta un viaje al servidor para decirlo.
-      setError('Las dos contraseñas no coinciden.')
+      setError(tx("Las dos contraseñas no coinciden."))
       return
     }
 
@@ -102,31 +103,30 @@ export default function PasswordReset() {
       <div className="w-full px-4 py-10 sm:px-6 lg:px-8">
         <Card className="mx-auto max-w-[560px] px-6 py-10 sm:px-12 sm:py-12">
           <h1 className="text-2xl font-bold text-ink sm:text-[28px]">
-            Nueva contraseña
+            {tx("Nueva contraseña")}
           </h1>
 
           {sesion === 'buscando' && (
-            <p className="mt-6 text-sm text-ink/60">Comprobando el enlace...</p>
+            <p className="mt-6 text-sm text-ink/60">{tx("Comprobando el enlace...")}</p>
           )}
 
           {sesion === 'no' && (
             <div className="mt-6 space-y-4">
               <p className="text-sm text-ink/60">
-                Este enlace no es válido o ya venció. Los enlaces de
-                recuperación duran poco a propósito.
+                {tx("Este enlace no es válido o ya venció. Los enlaces de recuperación duran poco a propósito.")}
               </p>
               <p className="text-sm text-ink/60">
-                Pide uno nuevo desde la aplicación, en «Recuperar contraseña».
+                {tx("Pide uno nuevo desde la aplicación, en «Recuperar contraseña».")}
               </p>
               <Link to="/invitacion" className="text-sm font-semibold text-brand">
-                Volver
+                {tx("Volver")}
               </Link>
             </div>
           )}
 
           {sesion === 'si' && !listo && minimo === null && (
             <p className="mt-6 text-sm text-ink/60">
-              {errorParametros ?? 'Comprobando el enlace...'}
+              {errorParametros ?? tx("Comprobando el enlace...")}
             </p>
           )}
 
@@ -140,28 +140,28 @@ export default function PasswordReset() {
             >
               {correo && (
                 <p className="text-sm text-ink/60">
-                  Cuenta: <span className="font-semibold text-ink">{correo}</span>
+                  {tx("Cuenta:")}{" "}<span className="font-semibold text-ink">{correo}</span>
                 </p>
               )}
               <Input
-                label="Contraseña nueva"
+                label={tx("Contraseña nueva")}
                 type="password"
                 value={clave}
                 onChange={(e) => setClave(e.target.value)}
-                placeholder={`Al menos ${minimo} caracteres`}
+                placeholder={tx`Al menos ${minimo} caracteres`}
               />
               <Input
-                label="Repítela"
+                label={tx("Repítela")}
                 type="password"
                 value={repetida}
                 onChange={(e) => setRepetida(e.target.value)}
-                placeholder="La misma, para no equivocarte"
+                placeholder={tx("La misma, para no equivocarte")}
               />
 
               {error && <p className="text-sm text-danger">{error}</p>}
 
               <Button type="submit" className="w-full py-3.5" disabled={guardando}>
-                {guardando ? 'Guardando...' : 'Guardar contraseña'}
+                {guardando ? tx("Guardando...") : tx("Guardar contraseña")}
               </Button>
             </form>
           )}
@@ -169,8 +169,7 @@ export default function PasswordReset() {
           {listo && (
             <div className="mt-6 space-y-4">
               <p className="text-sm text-ink/60">
-                Listo. Ya puedes entrar en la aplicación con tu contraseña
-                nueva{correo ? ` (${correo})` : ''}.
+                {tx`Listo. Ya puedes entrar en la aplicación con tu contraseña nueva${correo ? ` (${correo})` : ''}.`}
               </p>
               {/*
                 Directo a la app, que abre en el inicio de sesión (Para Claude
@@ -180,10 +179,10 @@ export default function PasswordReset() {
                 href="veciyo://"
                 className="inline-block rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white"
               >
-                Abrir Veciyo
+                {tx("Abrir Veciyo")}
               </a>
               <p className="text-xs text-ink/60">
-                Si el botón no abre la app, ábrela tú desde el celular.
+                {tx("Si el botón no abre la app, ábrela tú desde el celular.")}
               </p>
             </div>
           )}

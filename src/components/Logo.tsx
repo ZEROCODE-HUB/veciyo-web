@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 /**
  * Brand logo lockup. Two variants matching the designs:
  *  - "dark"  : dark owl + dark "Veciyo" wordmark (used on the blue marketing header)
@@ -13,7 +14,7 @@ export default function Logo({ variant = 'dark', className = '' }: LogoProps) {
   return (
     <img
       src={src}
-      alt="VeciYo"
+      alt={tx("VeciYo")}
       className={`block h-9 w-auto select-none sm:h-10 ${className}`}
       draggable={false}
     />

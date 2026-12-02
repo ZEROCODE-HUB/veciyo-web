@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import QRCode from 'qrcode'
@@ -31,16 +32,15 @@ export default function CodigoQr() {
           {valido ? (
             <>
               <h1 className="font-display text-2xl font-extrabold text-ink">
-                Tu QR de ingreso
+                {tx("Tu QR de ingreso")}
               </h1>
               <p className="mt-3 text-sm text-ink/70">
-                Muéstralo en recepción al llegar para agilizar tu registro
-                físico. Lleva tus documentos.
+                {tx("Muéstralo en recepción al llegar para agilizar tu registro físico. Lleva tus documentos.")}
               </p>
               {imagen ? (
                 <img
                   src={imagen}
-                  alt={`Código QR ${codigo}`}
+                  alt={tx`Código QR ${codigo}`}
                   className="mx-auto mt-6 h-64 w-64"
                 />
               ) : null}
@@ -50,10 +50,9 @@ export default function CodigoQr() {
             </>
           ) : (
             <>
-              <h1 className="text-2xl font-bold text-ink">Este código no vale</h1>
+              <h1 className="text-2xl font-bold text-ink">{tx("Este código no vale")}</h1>
               <p className="mt-3 text-sm text-ink/70">
-                Puede que el enlace esté incompleto. Ábrelo otra vez desde el
-                correo.
+                {tx("Puede que el enlace esté incompleto. Ábrelo otra vez desde el correo.")}
               </p>
             </>
           )}

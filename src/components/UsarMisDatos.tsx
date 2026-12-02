@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import Button from './Button'
 import { supabase } from '../lib/supabase'
@@ -27,11 +28,11 @@ export default function UsarMisDatos({ onDatos }: Props) {
   const traer = async () => {
     const datos = await misDatosParaPrecheckin()
     if (!datos) {
-      setAviso({ bien: false, texto: 'Tu cuenta todavía no tiene datos guardados.' })
+      setAviso({ bien: false, texto: tx("Tu cuenta todavía no tiene datos guardados.") })
       return
     }
     onDatos(datos)
-    setAviso({ bien: true, texto: 'Pusimos tus datos guardados. Revisa que sigan siendo correctos.' })
+    setAviso({ bien: true, texto: tx("Pusimos tus datos guardados. Revisa que sigan siendo correctos.") })
   }
 
   const usar = async () => {
@@ -41,7 +42,7 @@ export default function UsarMisDatos({ onDatos }: Props) {
     try {
       await traer()
     } catch (e) {
-      setAviso({ bien: false, texto: porQueFallo(e, 'No pudimos traer tus datos') })
+      setAviso({ bien: false, texto: porQueFallo(e, tx("No pudimos traer tus datos")) })
     } finally {
       setTrabajando(false)
     }
@@ -68,7 +69,7 @@ export default function UsarMisDatos({ onDatos }: Props) {
   return (
     <div className="mt-6 rounded-xl bg-surface-soft px-4 py-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-ink/80">Ya tienes cuenta en Veciyo.</p>
+        <p className="text-sm text-ink/80">{tx("Ya tienes cuenta en Veciyo.")}</p>
         <Button
           type="button"
           variant="ghost"
@@ -76,7 +77,7 @@ export default function UsarMisDatos({ onDatos }: Props) {
           disabled={trabajando}
           onClick={() => void usar()}
         >
-          {trabajando ? 'Buscando…' : 'Usar mis datos guardados'}
+          {trabajando ? tx("Buscando…") : tx("Usar mis datos guardados")}
         </Button>
       </div>
 

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { supabase } from './supabase'
 import type { ClienteParametros } from './parametros'
 import type { TipoDocumento } from './precheckin'
@@ -64,7 +65,7 @@ async function cargar(cliente: ClienteParametros, token: string): Promise<Docume
   const { data, error } = await cliente.rpc('documentos_del_enlace', { p_token: token })
   if (error) throw error
   const filas = (data ?? []) as Fila[]
-  if (filas.length === 0) throw new Error('Este enlace ya no vale o no tiene documentos configurados')
+  if (filas.length === 0) throw new Error(tx("Este enlace ya no vale o no tiene documentos configurados"))
   return documentosDe(
     filas.map((f) => ({
       tipo: f.tipo,
@@ -88,7 +89,7 @@ export function documentosDelEnlace(
   cliente?: ClienteParametros | null,
 ): Promise<Documentos> {
   const elegido = cliente ?? (supabase as ClienteParametros | null)
-  if (!elegido) return Promise.reject(new Error('Sin conexión con el servidor'))
+  if (!elegido) return Promise.reject(new Error(tx("Sin conexión con el servidor")))
 
   let promesa = guardados.get(token)
   if (!promesa) {

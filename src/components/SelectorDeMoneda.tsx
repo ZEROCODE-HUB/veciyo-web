@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { monedasDelMundo, type MonedaDelMundo } from '../lib/monedasDelMundo'
@@ -61,7 +62,7 @@ export default function SelectorDeMoneda({ label, value, onChange }: Props) {
   }, [busqueda, opciones])
 
   const elegida: MonedaDelMundo | undefined = opciones.find((o) => o.codigo === value)
-  const etiqueta = elegida ? `${elegida.nombre} (${elegida.codigo})` : value || 'Elige la moneda'
+  const etiqueta = elegida ? `${elegida.nombre} (${elegida.codigo})` : value || tx("Elige la moneda")
 
   return (
     <div className="relative">
@@ -80,7 +81,7 @@ export default function SelectorDeMoneda({ label, value, onChange }: Props) {
             autoFocus
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
-            placeholder="Busca la moneda o el país"
+            placeholder={tx("Busca la moneda o el país")}
             className="w-full rounded-lg border border-line px-3 py-2 text-base focus:border-brand focus:outline-none"
           />
           <ul className="mt-2 max-h-60 overflow-y-auto">
@@ -103,7 +104,7 @@ export default function SelectorDeMoneda({ label, value, onChange }: Props) {
               </li>
             ))}
             {filtradas.length === 0 && (
-              <li className="px-3 py-2 text-sm text-ink/60">Ninguna moneda ni país con ese nombre.</li>
+              <li className="px-3 py-2 text-sm text-ink/60">{tx("Ninguna moneda ni país con ese nombre.")}</li>
             )}
           </ul>
         </div>

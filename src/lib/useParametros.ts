@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import { useEffect, useState } from 'react'
 import { porQueFallo } from './motivo'
 import { parametrosPublicos, type Parametros } from './parametros'
@@ -23,7 +24,7 @@ export function useParametros(): { parametros: Parametros | null; error: string 
         if (vigente) setParametros(p)
       })
       .catch((e: unknown) => {
-        if (vigente) setError(porQueFallo(e, 'No se pudo cargar la configuración'))
+        if (vigente) setError(porQueFallo(e, tx("No se pudo cargar la configuración")))
       })
     return () => {
       vigente = false

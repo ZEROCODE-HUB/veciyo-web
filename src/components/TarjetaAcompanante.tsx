@@ -1,3 +1,4 @@
+import { tx } from "@/lib/idioma";
 import type { ReactNode } from 'react'
 import Card from './Card'
 import Interruptor from './Interruptor'
@@ -63,12 +64,12 @@ export default function TarjetaAcompanante({
   const aceptaDocumento = useAceptaArchivos('documento_huesped')
   const aceptaAutorizacion = useAceptaArchivos('autorizacion_menor')
   const parentescos = useListaDeLaBase('responsables_de_menor')
-  const titulo = persona.nombre?.trim() || `Acompañante ${numero}`
+  const titulo = persona.nombre?.trim() || tx`Acompañante ${numero}`
   const responsable = adultos.find((a) => a.id === persona.responsable_id)
   // «Otra persona» ya no se ofrece, pero puede venir en fichas antiguas.
   const parentesco =
     parentescos.etiquetaDe(persona.parentesco) ??
-    (persona.parentesco === 'otro' ? 'Otra persona' : undefined)
+    (persona.parentesco === 'otro' ? tx("Otra persona") : undefined)
 
   return (
     <Card className="px-6 py-7 sm:px-10 sm:py-8">
@@ -80,32 +81,32 @@ export default function TarjetaAcompanante({
           type="button"
           onClick={onQuitar}
           className="text-xs font-semibold text-danger underline underline-offset-2"
-          aria-label={`Quitar a ${persona.nombre}`}
+          aria-label={tx`Quitar a ${persona.nombre}`}
         >
-          Quitar
+          {tx("Quitar")}
         </button>
       </div>
 
       <div className="mt-5 space-y-3">
         {persona.es_menor && (
           <span className="inline-block rounded-full bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
-            Menor de edad
+            {tx("Menor de edad")}
           </span>
         )}
         <p className="text-xs font-semibold uppercase tracking-wide text-ink/60">
-          Datos del acompañante
+          {tx("Datos del acompañante")}
         </p>
         <div className="grid grid-cols-2 gap-3">
-          <Recuadro etiqueta="Nombres" value={persona.nombre} />
-          <Recuadro etiqueta="Apellidos" value={persona.apellidos ?? ''} />
-          <Recuadro etiqueta="Tipo de documento" value={etiquetaDoc(persona.tipo_documento)} />
-          <Recuadro etiqueta="Número de documento" value={persona.documento_numero ?? ''} />
+          <Recuadro etiqueta={tx("Nombres")} value={persona.nombre} />
+          <Recuadro etiqueta={tx("Apellidos")} value={persona.apellidos ?? ''} />
+          <Recuadro etiqueta={tx("Tipo de documento")} value={etiquetaDoc(persona.tipo_documento)} />
+          <Recuadro etiqueta={tx("Número de documento")} value={persona.documento_numero ?? ''} />
           {persona.es_menor ? (
-            <Recuadro etiqueta="Fecha de nacimiento" value={persona.fecha_nacimiento ?? ''} />
+            <Recuadro etiqueta={tx("Fecha de nacimiento")} value={persona.fecha_nacimiento ?? ''} />
           ) : (
             <>
-              <Recuadro etiqueta="Teléfono" value={persona.telefono ?? ''} />
-              <Recuadro etiqueta="Correo electrónico" value={persona.correo ?? ''} />
+              <Recuadro etiqueta={tx("Teléfono")} value={persona.telefono ?? ''} />
+              <Recuadro etiqueta={tx("Correo electrónico")} value={persona.correo ?? ''} />
             </>
           )}
         </div>
@@ -114,20 +115,20 @@ export default function TarjetaAcompanante({
           <BloqueTutela>
             <p className="text-sm text-ink/80">
               {responsable
-                ? `Responde por el menor: ${responsable.nombre} ${responsable.apellidos ?? ''}`.trim() +
+                ? tx`Responde por el menor: ${responsable.nombre} ${responsable.apellidos ?? ''}`.trim() +
                   (parentesco ? ` (${parentesco})` : '')
-                : 'Falta decir quién responde por el menor.'}
+                : tx("Falta decir quién responde por el menor.")}
             </p>
             {necesitaPermiso(persona.parentesco) ? (
               persona.tiene_autorizacion ? (
                 <>
-                  <Hito estado="hecho">Carta de potestad / tutela notarial subida</Hito>
+                  <Hito estado="hecho">{tx("Carta de potestad / tutela notarial subida")}</Hito>
                   <FileUploader
                     key={`adicional-${persona.id}-${subiendo ? 's' : 'n'}`}
                     tone="soft"
                     compact
-                    title="Documento adicional"
-                    hint="Si la tutela viene en varias hojas. Foto o PDF."
+                    title={tx("Documento adicional")}
+                    hint={tx("Si la tutela viene en varias hojas. Foto o PDF.")}
                     accept={aceptaAutorizacion}
                     onFileSelected={(f) => f && onSubirAdicional(f)}
                   />
@@ -136,15 +137,15 @@ export default function TarjetaAcompanante({
                 <FileUploader
                   key={`carta-${persona.id}`}
                   tone="soft"
-                  title="Carta de potestad / tutela notarial"
-                  hint="Hace falta al no ser su padre ni su madre. Foto o PDF."
+                  title={tx("Carta de potestad / tutela notarial")}
+                  hint={tx("Hace falta al no ser su padre ni su madre. Foto o PDF.")}
                   accept={aceptaAutorizacion}
                   onFileSelected={(f) => f && onSubirCarta(f)}
                 />
               )
             ) : (
               <p className="text-xs text-ink/60">
-                Viene con su padre o su madre: no hace falta carta de potestad.
+                {tx("Viene con su padre o su madre: no hace falta carta de potestad.")}
               </p>
             )}
           </BloqueTutela>
@@ -153,15 +154,15 @@ export default function TarjetaAcompanante({
         {!persona.es_menor && incapacidad && (
           <div className="rounded-xl bg-brand/5 px-4 py-3">
             <p className="text-xs font-semibold text-brand">
-              Exento de aceptación de Términos y Condiciones — tú asumes la responsabilidad.
+              {tx("Exento de aceptación de Términos y Condiciones — tú asumes la responsabilidad.")}
             </p>
-            <p className="mt-1 text-xs text-ink/70">Motivo: {incapacidad}</p>
+            <p className="mt-1 text-xs text-ink/70">{tx`Motivo: ${incapacidad}`}</p>
             <button
               type="button"
               onClick={onRetirarDeclaracion}
               className="mt-2 text-xs font-semibold text-brand underline underline-offset-2"
             >
-              Retirar la declaración
+              {tx("Retirar la declaración")}
             </button>
           </div>
         )}
@@ -175,35 +176,35 @@ export default function TarjetaAcompanante({
             key={`doc-${persona.id}`}
             tone="soft"
             compact
-            title="Foto de su documento"
-            hint="El frente, donde se ve la foto"
+            title={tx("Foto de su documento")}
+            hint={tx("El frente, donde se ve la foto")}
             accept={aceptaDocumento}
             onFileSelected={(f) => f && onSubirDocumento(f)}
           />
         )}
-        {subiendo && <p className="text-xs font-semibold text-brand">Subiendo…</p>}
+        {subiendo && <p className="text-xs font-semibold text-brand">{tx("Subiendo…")}</p>}
       </div>
 
       <div className="mt-4 space-y-2 border-t border-line pt-4">
         <p className="text-xs font-semibold uppercase tracking-wide text-ink/60">
-          Estado de validación
+          {tx("Estado de validación")}
         </p>
         <Hito estado={persona.tiene_documento ? 'hecho' : 'pendiente'}>
-          {persona.tiene_documento ? 'Validación de documentos' : 'Documentos pendientes de validación'}
+          {persona.tiene_documento ? tx("Validación de documentos") : tx("Documentos pendientes de validación")}
         </Hito>
         {persona.es_menor ? (
           necesitaPermiso(persona.parentesco) ? (
             <Hito estado={persona.tiene_autorizacion ? 'hecho' : 'pendiente'}>
-              {persona.tiene_autorizacion ? 'Documentación de tutela' : 'Documentación de tutela pendiente'}
+              {persona.tiene_autorizacion ? tx("Documentación de tutela") : tx("Documentación de tutela pendiente")}
             </Hito>
           ) : null
         ) : incapacidad ? (
-          <Hito estado="exento">Exento de aceptación de términos</Hito>
+          <Hito estado="exento">{tx("Exento de aceptación de términos")}</Hito>
         ) : (
           <Hito estado={persona.terminos_aceptados ? 'hecho' : 'pendiente'}>
             {persona.terminos_aceptados
-              ? 'Términos y condiciones aceptados'
-              : 'Términos y condiciones pendientes'}
+              ? tx("Términos y condiciones aceptados")
+              : tx("Términos y condiciones pendientes")}
           </Hito>
         )}
       </div>
@@ -211,7 +212,7 @@ export default function TarjetaAcompanante({
       {!persona.es_menor && !incapacidad && !persona.terminos_aceptados && (
         <div className="mt-4 border-t border-line pt-4">
           <Interruptor
-            label="No está en capacidad de aceptar por su cuenta los Términos y Condiciones"
+            label={tx("No está en capacidad de aceptar por su cuenta los Términos y Condiciones")}
             checked={declarando}
             onChange={onNoPuedeAceptar}
           />
