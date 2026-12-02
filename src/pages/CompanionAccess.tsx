@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'

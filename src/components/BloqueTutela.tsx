@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import type { ReactNode } from 'react'
 
 /**

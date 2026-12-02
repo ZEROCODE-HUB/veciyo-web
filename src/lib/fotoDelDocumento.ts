@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "./idioma";
 import type { DecodeHintType } from '@zxing/library'
 import { datosDelCodigo, type DatosDelCodigo } from './codigoDelDocumento'
 

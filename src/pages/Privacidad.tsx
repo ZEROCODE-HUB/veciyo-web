@@ -18,7 +18,7 @@
  * y conviene que la vea uno antes de la marcha blanca —sobre todo la parte del
  * reporte a las autoridades, que tiene plazos y multas—.
  */
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import MainLayout from '../layouts/MainLayout'
 import CorreoDeLaBase from '../components/CorreoDeLaBase'
 

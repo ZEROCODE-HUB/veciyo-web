@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 /**
  * Brand logo lockup. Two variants matching the designs:
  *  - "dark"  : dark owl + dark "Veciyo" wordmark (used on the blue marketing header)

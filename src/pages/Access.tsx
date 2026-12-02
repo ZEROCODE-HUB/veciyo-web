@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import BackgroundCarousel from '../components/BackgroundCarousel'

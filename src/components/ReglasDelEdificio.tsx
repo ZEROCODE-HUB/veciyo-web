@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import { useEffect, useRef, useState } from 'react'
 import Checkbox from './Checkbox'
 import { reglamentoDeLaEstancia, type Reglamento } from '../lib/precheckin'

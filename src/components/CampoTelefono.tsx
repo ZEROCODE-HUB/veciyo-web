@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import { PAIS_POR_DEFECTO, paisPorCodigo } from '../lib/paises'
 import TextoDeEtiqueta from './TextoDeEtiqueta'
 import CampoPais from './CampoPais'

@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "./idioma";
 import { createClient } from '@supabase/supabase-js'
 
 /**

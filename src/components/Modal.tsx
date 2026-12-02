@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import { useEffect, useRef, type ReactNode } from 'react'
 
 interface ModalProps {

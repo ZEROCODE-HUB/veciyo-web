@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import { useState } from 'react'
 import { POR_QUE_CREAR_LA_CUENTA } from '../lib/precheckin'
 import Input from './Input'

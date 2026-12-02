@@ -1,4 +1,4 @@
-import { tr } from "@/lib/idioma";
+import { tr } from "./idioma";
 /**
  * Por qué falló algo, en palabras que se le puedan enseñar a quien lo sufre.
  *

@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import { useEffect, useState } from 'react'
 import Button from './Button'
 import { supabase } from '../lib/supabase'

@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { monedasDelMundo, type MonedaDelMundo } from '../lib/monedasDelMundo'

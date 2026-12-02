@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "./idioma";
 import type { Documentos, ReglaDeDocumento } from './documentos'
 import type { Parametros } from './parametros'
 

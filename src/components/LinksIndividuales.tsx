@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import { useState } from 'react'
 import type { Acompanante } from '../lib/precheckin'
 

@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "./idioma";
 import { supabase } from './supabase'
 import type { ClienteParametros } from './parametros'
 import type { TipoDocumento } from './precheckin'

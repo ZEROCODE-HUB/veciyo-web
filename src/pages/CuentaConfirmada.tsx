@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import MainLayout from '../layouts/MainLayout'
 import Card from '../components/Card'
 import { CheckIcon } from '../components/icons'

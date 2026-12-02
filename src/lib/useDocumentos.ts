@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "./idioma";
 import { useEffect, useState } from 'react'
 import { porQueFallo } from './motivo'
 import { documentosDelEnlace, type Documentos } from './documentos'

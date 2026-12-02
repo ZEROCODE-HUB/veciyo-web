@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import type { InputHTMLAttributes } from 'react'
 import TextoDeEtiqueta from './TextoDeEtiqueta'
 import { useId, useState } from 'react'

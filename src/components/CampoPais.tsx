@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import TextoDeEtiqueta from './TextoDeEtiqueta'
 import { ChevronDownIcon } from './icons'

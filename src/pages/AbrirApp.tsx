@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import { useEffect, useState } from 'react'
 import MainLayout from '../layouts/MainLayout'
 import Card from '../components/Card'

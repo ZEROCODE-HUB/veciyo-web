@@ -1,4 +1,4 @@
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import { useEffect, useMemo, useState } from 'react'
 import SelectorDeMoneda from '../components/SelectorDeMoneda'
 import { useLocation, useNavigate, Navigate } from 'react-router-dom'

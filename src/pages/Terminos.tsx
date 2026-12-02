@@ -9,7 +9,7 @@
  * **No la ha revisado un abogado.** Es un punto de partida honesto; conviene
  * que la vea uno antes de la marcha blanca.
  */
-import { tx } from "@/lib/idioma";
+import { tx } from "../lib/idioma";
 import MainLayout from '../layouts/MainLayout'
 import CorreoDeLaBase from '../components/CorreoDeLaBase'
 
