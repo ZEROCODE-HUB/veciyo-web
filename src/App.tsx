@@ -18,10 +18,20 @@ import Terminos from './pages/Terminos'
 import AvisoDePrevencion from './components/AvisoDePrevencion'
 import CodigoQr from './pages/CodigoQr'
 import CuentaConfirmada from './pages/CuentaConfirmada'
+import { llegadaDelEnlace } from './lib/supabase'
+/*
+  Un enlace de recuperación de contraseña que llega a la raíz --Supabase manda
+  a la dirección del sitio cuando la app no le dio una propia-- se lleva a su
+  pantalla. Sin esto caía en `/invitacion` y decía «Este enlace está incompleto».
+*/
+const entradaPorDefecto = llegadaDelEnlace.esRecuperacion || llegadaDelEnlace.error
+  ? '/nueva-contrasena'
+  : '/invitacion'
+
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/invitacion" replace />} />
+      <Route path="/" element={<Navigate to={entradaPorDefecto} replace />} />
       <Route path="/access/:token" element={<Access />} />
       {/*
         La dirección que el anfitrión pone en su mensaje automático de Airbnb:
@@ -101,7 +111,7 @@ export default function App() {
 
         Los archivos de esas pantallas se borraron el 11/10/2026.
       */}
-      <Route path="*" element={<Navigate to="/invitacion" replace />} />
+      <Route path="*" element={<Navigate to={entradaPorDefecto} replace />} />
     </Routes>
   )
 }
