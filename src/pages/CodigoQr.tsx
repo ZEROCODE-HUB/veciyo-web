@@ -1,9 +1,11 @@
 import { tx } from "../lib/idioma";
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import QRCode from 'qrcode'
 import MainLayout from '../layouts/MainLayout'
 import Card from '../components/Card'
+import BotonesDeWallet from '../components/BotonesDeWallet'
+import { llaveDelEnlace } from '../lib/wallet'
 
 /**
  * El QR de la estancia, al que lleva el correo de «ingreso aprobado»
@@ -12,9 +14,13 @@ import Card from '../components/Card'
  * El código es el de la estancia (`visita.codigo_acceso`): sirve para que la
  * portería la encuentre al escanearlo, no abre nada. Por eso esta página no
  * pregunta nada a la base: pinta lo que trae la dirección.
+ *
+ * Desde el 30/12/2026 ofrece guardarlo en Wallet si el enlace trae su llave
+ * (`?pase=…`); eso sí lo comprueba el servidor.
  */
 export default function CodigoQr() {
   const { codigo } = useParams<{ codigo: string }>()
+  const llave = llaveDelEnlace(useLocation().search)
   const [imagen, setImagen] = useState<string | null>(null)
   const valido = Boolean(codigo && /^[A-F0-9]{8,32}$/i.test(codigo))
 
@@ -47,6 +53,7 @@ export default function CodigoQr() {
               <p className="mt-4 font-mono text-lg font-bold tracking-widest text-ink">
                 {codigo?.toUpperCase()}
               </p>
+              {llave ? <BotonesDeWallet llave={llave} /> : null}
             </>
           ) : (
             <>
