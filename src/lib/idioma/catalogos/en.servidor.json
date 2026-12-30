@@ -205,7 +205,7 @@
  "El propietario de esa vivienda todavía no tiene cuenta en Veciyo": "The owner of that home doesn't have a Veciyo account yet",
  "El proveedor no entregó hallazgos en el informe.": "The provider returned no findings in the report.",
  "el proveedor no lo indica": "the provider doesn't indicate it",
- "El QR solo sirve para encontrar tu reserva en recepción; no abre ninguna puerta.": "The QR only works to find your reservation at the front desk; it doesn't open any door.",
+ "El QR solo sirve para encontrar tu reserva en recepción; no abre ninguna puerta.": "The QR code only helps the front desk find your booking; it doesn't open any door.",
  "El reglamento aceptado queda como constancia: no se cambia.": "The accepted rules are kept as a record: they can't be changed.",
  "El reporte de entrada necesita que la porteria haya confirmado el ingreso": "The entry report needs the front desk to have confirmed the entry",
  "El reporte de entrada se emite cuando se confirma el ingreso": "The entry report is issued when the entry is confirmed",
@@ -482,6 +482,7 @@
  "La clave \"{0}\" va en minúsculas, con guiones bajos y sin espacios.": "The key \"{0}\" is lowercase, with underscores and no spaces.",
  "La condicion de menor no se cambia: se da de baja y se vuelve a registrar": "A minor's status cannot be changed: remove them and register them again",
  "la consulta de antecedentes está apagada, así que no se revisó.": "the background check is turned off, so it was not run.",
+ "la consulta de antecedentes está en modo de pruebas, así que no se revisó.": "the background check is in test mode, so it was not run.",
  "La consulta falló del lado de tusdatos": "The check failed on tusdatos' side",
  "La consulta sigue en curso": "The check is still in progress",
  "La consulta terminó y no se entiende el nivel de hallazgo que devolvió": "The check finished and the finding level it returned is not understood",
@@ -1041,5 +1042,12 @@
  "Revisa el número: tiene que tener entre {0} y {1} cifras.": "Check the number: it must have between {0} and {1} digits.",
  "Sin propietario": "No owner",
  "Visita sin invitados": "Visit with no visitors",
- "Los reportes a la TRA y al SIRE ya no tienen límite: no hace falta comprar más": "TRA and SIRE reports no longer have a limit: there's no need to buy more"
+ "Los reportes a la TRA y al SIRE ya no tienen límite: no hace falta comprar más": "TRA and SIRE reports no longer have a limit: there's no need to buy more",
+ "Huésped": "Guest",
+ "Día de llegada": "Arrival day",
+ "Día de salida": "Departure day",
+ "Tu vivienda": "Your home",
+ "Código de entrada": "Entry code",
+ "Muéstralo en la portería al llegar. Lleva tus documentos.": "Show it at the front desk when you arrive. Bring your documents.",
+ "QR de entrada a {0}": "Entry QR code for {0}"
 }
